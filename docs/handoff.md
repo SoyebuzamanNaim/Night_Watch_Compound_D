@@ -8,3 +8,5 @@ Prompt00 preflight in progress. Source hashes PASS (4 originals). Application, p
 Prompt01: BOOTSTRAP_ONLY. Health unit test passed (1); compileall passed; first local migration attempts FAILED because shell parsing of the local URI prevented environment loading. Correcting URI quoting and rerunning before continuing. Render/Supabase/provider/monitor access not configured; deployment remains BLOCKED. Locked Python 3.12.13 dependency sets installed; real Supabase TLS connection not tested.
 
 Prompt01 correction: initial URI quoting failure repaired, both migration runs now PASS (01-migration-fixed and repeat-fixed). Prompt02: strict validation and PostgreSQL snapshot/journal implemented; 64 validation/persistence tests PASS after fixing a test-builder error for a string seq. Actual rollback, arbitrary-size integer round-trip, cached 422 persistence and conflicting payload tested on local PostgreSQL. Supabase-specific connection remains unrun. Next gate prompt03.
+
+Prompt03 local gate PASS: 101 feature/builtin/boundary/facts tests. All 49 features and eight builtins implemented from unchanged registry; unknown concepts missing. Tests include documented A3 behavior.
