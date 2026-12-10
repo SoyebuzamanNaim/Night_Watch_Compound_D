@@ -1,0 +1,6 @@
+#!/bin/sh
+python3 - <<'PY'
+from datetime import datetime, timezone
+if datetime.now(timezone.utc) >= datetime(2026,12,10,16,tzinfo=timezone.utc):
+    raise SystemExit('Contest freeze: commits are prohibited after 22:00 Asia/Dhaka on 10 December 2026')
+PY

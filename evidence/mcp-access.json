@@ -1,0 +1,24 @@
+{
+  "checked_at": "2026-12-10T13:50:36.997294+00:00",
+  "supabase": {
+    "server_added": true,
+    "oauth_login": "PASS",
+    "metadata_call": "PASS get_project_url",
+    "sql_via_mcp": "NOT_RUN interactive tool approval unavailable in noninteractive CLI",
+    "direct_tls_database": "PASS see supabase-pooler-ca-connection.json"
+  },
+  "upstash": {
+    "plugin_installed": true,
+    "skill": "upstash-redis-js 1.2.19",
+    "oauth_login": "PASS",
+    "redis_tools_in_current_chat": false,
+    "provisioning": "BLOCKED see upstash-provisioning.json"
+  },
+  "render": {
+    "plugin_available": true,
+    "connected": false
+  },
+  "uptimerobot": {
+    "credentials_present": false
+  }
+}

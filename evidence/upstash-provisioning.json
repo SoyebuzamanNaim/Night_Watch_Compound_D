@@ -1,0 +1,8 @@
+{
+  "name": "night-watch-compound-d",
+  "id": null,
+  "region": "ap-southeast-1",
+  "plan": null,
+  "state": "BLOCKED: requested database not provisioned or verified. The available authenticated Upstash MCP tool inventory exposes no Redis database listing, metadata, creation or command tools. Listing existing databases and verifying a Free-only no-charge creation request were therefore unavailable. No database operation was performed.",
+  "ping_outcome": "NOT_RUN: no project database identified or provisioned"
+}
