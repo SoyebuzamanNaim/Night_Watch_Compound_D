@@ -1,6 +1,5 @@
 """PostgreSQL snapshot+journal repository. All financial state and replies commit together."""
 import asyncio
-from datetime import datetime, timezone
 import json
 from pathlib import Path
 import ssl

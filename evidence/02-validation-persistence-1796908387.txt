@@ -1,0 +1,33 @@
+...............................F................................         [100%]
+=================================== FAILURES ===================================
+_________________ test_strict_validation[seq-2-INVALID_FIELD] __________________
+
+key = 'seq', value = '2', code = 'INVALID_FIELD'
+
+    @pytest.mark.parametrize('key,value,code', [
+        ('amount', True, 'INVALID_FIELD'), ('amount', 0, 'INVALID_FIELD'), ('amount', -1, 'INVALID_FIELD'),
+        ('amount', '30', 'INVALID_FIELD'), ('amount', 1.5, 'INVALID_FIELD'), ('amount', None, 'MISSING_FIELD'),
+        ('seq', True, 'INVALID_FIELD'), ('seq', 0, 'INVALID_FIELD'), ('seq', '2', 'INVALID_FIELD'),
+        ('type', 'UNKNOWN', 'UNKNOWN_TYPE'), ('type', 3, 'INVALID_FIELD'),
+        ('ts', '2026-02-30T23:00:00+06:00', 'INVALID_FIELD'), ('ts', '2026-12-10T22:00:02Z', 'INVALID_FIELD'),
+        ('ts', '2026-12-10T22:00:02.0+06:00', 'INVALID_FIELD'),
+        ('received_at', '2026-12-10T21:00:00+06:00', 'INVALID_FIELD'),
+    ])
+    def test_strict_validation(key, value, code):
+>       e = event(**{key: value})
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_validation.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kind = 'BILL_PAY', seq = '2', sid = 'test', kwargs = {}
+
+    def event(kind='BILL_PAY', seq=2, sid='test', **kwargs):
+>       ts = (datetime.fromisoformat('2026-12-10T22:00:00+06:00') + timedelta(seconds=seq)).isoformat()
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported type for timedelta seconds component: str
+
+tests/builders.py:10: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_validation.py::test_strict_validation[seq-2-INVALID_FIELD]
+1 failed, 63 passed in 0.17s
