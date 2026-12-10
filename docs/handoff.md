@@ -10,3 +10,5 @@ Prompt01: BOOTSTRAP_ONLY. Health unit test passed (1); compileall passed; first 
 Prompt01 correction: initial URI quoting failure repaired, both migration runs now PASS (01-migration-fixed and repeat-fixed). Prompt02: strict validation and PostgreSQL snapshot/journal implemented; 64 validation/persistence tests PASS after fixing a test-builder error for a string seq. Actual rollback, arbitrary-size integer round-trip, cached 422 persistence and conflicting payload tested on local PostgreSQL. Supabase-specific connection remains unrun. Next gate prompt03.
 
 Prompt03 local gate PASS: 101 feature/builtin/boundary/facts tests. All 49 features and eight builtins implemented from unchanged registry; unknown concepts missing. Tests include documented A3 behavior.
+
+Prompt04 local gate PASS: 113 tests, including original 66 leaf and eight condition vectors, deterministic ledger/holds/verdicts/capacity/freeze/update failures. A1 severity/reason combination remains explicitly provisional. No provider runtime money calls.
