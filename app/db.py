@@ -64,6 +64,10 @@ class PostgresRepository:
         rows = await self.pool.fetch('SELECT * FROM night_watch.events WHERE status IS NULL ORDER BY session_id,seq')
         return [dict(r) for r in rows]
 
+    async def pending_for(self, sid):
+        rows = await self.pool.fetch('SELECT * FROM night_watch.events WHERE session_id=$1 AND status IS NULL ORDER BY seq', sid)
+        return [dict(row) for row in rows]
+
     async def accept(self, event, deadline):
         payload = canonical(event)
         async with self.pool.acquire() as conn:

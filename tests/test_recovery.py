@@ -116,3 +116,100 @@ async def test_expired_pending_recovery_never_debits_late(repo):
     assert [e['seq'] for e in state['history']] == [1]
     assert state['skipped'] == [[2, 2]]
     await recovered.close()
+
+
+async def test_after_commit_failure_new_later_request_restores_all_accepted_slots(repo, monkeypatch):
+    d = Dispatcher(repo, StubCompiler())
+    session = sid()
+    await start(d, session)
+    original = repo.commit
+    failed = False
+
+    async def fail_once(*args):
+        nonlocal failed
+        if not failed:
+            failed = True
+            raise ConnectionError('Injected failure before durable commit')
+        return await original(*args)
+
+    monkeypatch.setattr(repo, 'commit', fail_once)
+    e2 = event(seq=2, sid=session, amount=20)
+    with pytest.raises(RuntimeError, match='Processing failed'):
+        await send(d, e2)
+    # No retry of seq2: arrival of seq3 must recover both accepted rows.
+    e3 = event(seq=3, sid=session, amount=10)
+    assert (await send(d, e3)).body['balance_after'] == 70
+    state = await repo.load_session(session)
+    assert state['skipped'] == []
+    assert [e['seq'] for e in state['history']] == [1, 2, 3]
+    assert (await send(d, e2)).body['balance_after'] == 80
+    await d.close()
+
+
+async def test_cancellation_after_durable_accept_does_not_make_slot_a_gap(repo, monkeypatch):
+    d = Dispatcher(repo, StubCompiler())
+    session = sid()
+    await start(d, session)
+    original = repo.accept
+    accepted = asyncio.Event()
+
+    async def accept_then_interrupted(event, deadline):
+        record = await original(event, deadline)
+        if event['seq'] == 2:
+            accepted.set()
+            await asyncio.sleep(10)
+        return record
+
+    monkeypatch.setattr(repo, 'accept', accept_then_interrupted)
+    e2 = event(seq=2, sid=session, amount=20)
+    task = asyncio.create_task(send(d, e2))
+    await accepted.wait()
+    task.cancel()
+    await asyncio.gather(task, return_exceptions=True)
+    assert (await repo.get_event(session, 2))['status'] is None
+    result = await send(d, event(seq=3, sid=session, amount=10))
+    assert result.body['balance_after'] == 70
+    state = await repo.load_session(session)
+    assert state['skipped'] == []
+    assert [e['seq'] for e in state['history']] == [1, 2, 3]
+    await d.close()
+
+
+async def test_engine_exhausting_ingress_deadline_cannot_commit_late_debit(repo, monkeypatch):
+    import app.ledger
+    d = Dispatcher(repo, StubCompiler())
+    session = sid()
+    await start(d, session)
+    original = app.ledger.apply_event
+
+    def slow_engine(*args, **kwargs):
+        time.sleep(.25)
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(app.ledger, 'apply_event', slow_engine)
+    e2 = event(seq=2, sid=session, amount=20)
+    try:
+        await d.decide(e2, time.monotonic() + .15)
+    except TimeoutError:
+        pass
+    await asyncio.sleep(.1)
+    state = await repo.load_session(session)
+    assert state['accounts']['A']['balance'] == 100
+    assert [e['seq'] for e in state['history']] == [1]
+    await d.close()
+
+
+async def test_successful_commit_does_not_wait_on_redundant_state_reread(repo, monkeypatch):
+    d = Dispatcher(repo, StubCompiler())
+    session = sid()
+    await start(d, session)
+    original = repo.load_session
+
+    async def slow_read(*args):
+        await asyncio.sleep(.25)
+        return await original(*args)
+
+    monkeypatch.setattr(repo, 'load_session', slow_read)
+    result = await d.decide(event(seq=2, sid=session), time.monotonic() + .2)
+    assert result.body['balance_after'] == 70
+    await d.close()

@@ -1,0 +1,159 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_______ test_cancellation_after_durable_accept_does_not_make_slot_a_gap ________
+
+repo = <app.db.PostgresRepository object at 0x72a85bc18b30>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72a85bbcb8f0>
+
+    async def test_cancellation_after_durable_accept_does_not_make_slot_a_gap(repo, monkeypatch):
+        d = Dispatcher(repo, StubCompiler())
+        session = sid()
+        await start(d, session)
+        original = repo.accept
+        accepted = asyncio.Event()
+    
+        async def accept_then_interrupted(event, deadline):
+            record = await original(event, deadline)
+            if event['seq'] == 2:
+                accepted.set()
+                await asyncio.sleep(10)
+            return record
+    
+        monkeypatch.setattr(repo, 'accept', accept_then_interrupted)
+        e2 = event(seq=2, sid=session, amount=20)
+        task = asyncio.create_task(send(d, e2))
+        await accepted.wait()
+        task.cancel()
+        await asyncio.gather(task, return_exceptions=True)
+        assert (await repo.get_event(session, 2))['status'] is None
+        result = await send(d, event(seq=3, sid=session, amount=10))
+>       assert result.body['balance_after'] == 70
+E       assert 90 == 70
+
+tests/test_recovery.py:171: AssertionError
+_______ test_engine_exhausting_ingress_deadline_cannot_commit_late_debit _______
+
+repo = <app.db.PostgresRepository object at 0x72a85be3e390>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72a85bc2f5c0>
+
+    async def test_engine_exhausting_ingress_deadline_cannot_commit_late_debit(repo, monkeypatch):
+        import app.ledger
+        d = Dispatcher(repo, StubCompiler())
+        session = sid()
+        await start(d, session)
+        original = app.ledger.apply_event
+    
+        def slow_engine(*args, **kwargs):
+            time.sleep(.25)
+            return original(*args, **kwargs)
+    
+        monkeypatch.setattr(app.ledger, 'apply_event', slow_engine)
+        e2 = event(seq=2, sid=session, amount=20)
+        try:
+            await d.decide(e2, time.monotonic() + .15)
+        except TimeoutError:
+            pass
+        await asyncio.sleep(.1)
+        state = await repo.load_session(session)
+>       assert state['accounts']['A']['balance'] == 100
+E       assert 80 == 100
+
+tests/test_recovery.py:197: AssertionError
+________ test_successful_commit_does_not_wait_on_redundant_state_reread ________
+
+self = <app.dispatcher.Dispatcher object at 0x72a85bc2f470>
+event = {'session_id': 'dispatch-c12f9c43bac64c2f979481cb7725b003', 'seq': 2, 'type': 'BILL_PAY', 'ts': '2026-12-10T22:00:02+06:00', ...}
+deadline = 6780.346618281
+
+    async def decide(self, event, deadline):
+        if self.closed:
+            raise RuntimeError('Dispatcher closed')
+        sid, seq = event['session_id'], event['seq']
+        runtime = self.sessions.setdefault(sid, Runtime())
+        # Only enqueue/repository operations occur under this lock; never model/gap waits.
+        async with runtime.lock:
+            await self._initialize(sid, runtime)
+            existing = await self.repository.get_event(sid, seq)
+            if existing:
+                if existing['payload'] != canonical(event):
+                    raise APIError(409, 'PAYLOAD_MISMATCH')
+                if existing['status'] is not None:
+                    return ResponseRecord(existing['status'], existing['body'])
+                pending = self._attach(runtime, existing)
+            else:
+                validate_references(event, runtime.state)
+                expected = runtime.state['next_seq'] if runtime.state else 1
+                if seq < expected:
+                    raise APIError(409, 'STALE_SEQ')
+                wall_deadline = datetime.now(timezone.utc) + timedelta(seconds=max(0, deadline - self.clock()))
+                record = await self.repository.accept(event, wall_deadline)
+                if record['status'] is not None:
+                    return ResponseRecord(record['status'], record['body'])
+                pending = self._attach(runtime, record)
+            runtime.wake.set()
+            self._start(sid, runtime)
+        # Caller cancellation never cancels a result shared by other duplicates.
+        async with asyncio.timeout_at(deadline):
+>           return await asyncio.shield(pending.future)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           asyncio.exceptions.CancelledError
+
+app/dispatcher.py:112: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+repo = <app.db.PostgresRepository object at 0x72a85bc39040>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72a85bc394f0>
+
+    async def test_successful_commit_does_not_wait_on_redundant_state_reread(repo, monkeypatch):
+        d = Dispatcher(repo, StubCompiler())
+        session = sid()
+        await start(d, session)
+        original = repo.load_session
+    
+        async def slow_read(*args):
+            await asyncio.sleep(.25)
+            return await original(*args)
+    
+        monkeypatch.setattr(repo, 'load_session', slow_read)
+>       result = await d.decide(event(seq=2, sid=session), time.monotonic() + .2)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_recovery.py:213: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+app/dispatcher.py:111: in decide
+    async with asyncio.timeout_at(deadline):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x72a85bcb5e40>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is exceptions.CancelledError:
+                # Since there are no new cancel requests, we're
+                # handling this.
+>               raise TimeoutError from exc_val
+E               TimeoutError
+
+../../../.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
+=========================== short test summary info ============================
+FAILED tests/test_recovery.py::test_cancellation_after_durable_accept_does_not_make_slot_a_gap
+FAILED tests/test_recovery.py::test_engine_exhausting_ingress_deadline_cannot_commit_late_debit
+FAILED tests/test_recovery.py::test_successful_commit_does_not_wait_on_redundant_state_reread
+3 failed in 2.19s

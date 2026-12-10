@@ -54,6 +54,10 @@ class Dispatcher:
     async def _initialize(self, sid, runtime):
         if not runtime.initialized:
             runtime.state = await self.repository.load_session(sid)
+            # A processing failure may have detached every in-memory waiter. Restore
+            # all durable accepts before deciding that any earlier slot is missing.
+            for record in await self.repository.pending_for(sid):
+                self._attach(runtime, record)
             runtime.initialized = True
             gap = (runtime.state or {}).get('gap')
             if gap:
@@ -118,6 +122,12 @@ class Dispatcher:
                     pending = runtime.pending.get(expected)
                     runtime.wake.clear()
                     if pending is None:
+                        # A cancelled enqueue may have committed acceptance before
+                        # attaching its future. PostgreSQL defines whether a slot exists.
+                        for record in await self.repository.pending_for(sid):
+                            self._attach(runtime, record)
+                        pending = runtime.pending.get(expected)
+                    if pending is None:
                         first = min(runtime.pending)
                         if first < expected:
                             raise RuntimeError('Pending event behind committed cursor')
@@ -140,7 +150,9 @@ class Dispatcher:
                             pass
                     async with runtime.lock:
                         expected_now = runtime.state['next_seq']
-                        # An earlier delivery may have arrived while this task resumed.
+                        # Recheck durable accepts immediately before declaring a gap.
+                        for record in await self.repository.pending_for(sid):
+                            self._attach(runtime, record)
                         if expected_now in runtime.pending:
                             continue
                         end = min(runtime.pending) - 1
@@ -165,26 +177,40 @@ class Dispatcher:
                 state = deepcopy(runtime.state)
                 if state:
                     state.pop('gap', None)
-                if event['type'] not in {'SESSION_START', 'RULES_UPDATE'} and self.clock() >= pending.deadline - .1:
-                    # Infrastructure/recovery expiry is not a successful bank decision.
-                    # Expired unprocessed requests have no money/history effect (PS §5.1).
-                    state['next_seq'] = event['seq'] + 1
-                    state['skipped'].append([event['seq'], event['seq']])
-                    transition = Transition(state, 503, {'error': 'REQUEST_DEADLINE_EXCEEDED'})
+                rules_bearing = event['type'] in {'SESSION_START', 'RULES_UPDATE'}
+
+                def expired_transition():
+                    if rules_bearing:
+                        return apply_event(state, business_event(event), compilation_failed=True)
+                    expired = deepcopy(state)
+                    expired['next_seq'] = event['seq'] + 1
+                    expired['skipped'].append([event['seq'], event['seq']])
+                    return Transition(expired, 503, {'error': 'REQUEST_DEADLINE_EXCEEDED'})
+
+                if self.clock() >= pending.deadline - .1:
+                    transition = expired_transition()
                 else:
                     transition = apply_event(state, business_event(event), compiled=compiled, compilation_failed=failed)
+                    # Pure engine work is synchronous and can exhaust the budget on
+                    # constrained hardware; discard its speculative money effects.
+                    if self.clock() >= pending.deadline - .1:
+                        transition = expired_transition()
                 before_commit = self.clock()
+                uncertain = False
                 try:
                     # Reserve transport time inside the ingress deadline. A DB cancellation
                     # can have an uncertain outcome, so always reread rather than reapply.
-                    async with asyncio.timeout(max(.05, pending.deadline - self.clock())):
+                    async with asyncio.timeout(.5 if transition.status != 200 else pending.deadline - self.clock()):
                         result = await self.repository.commit(event, transition, expected)
                 except Exception:
+                    uncertain = True
                     stored = await self.repository.get_event(sid, event['seq'])
                     if not stored or stored['status'] is None:
                         raise
                     result = ResponseRecord(stored['status'], stored['body'])
-                committed_state = await self.repository.load_session(sid)
+                # Successful commit owns the detached snapshot on this single worker.
+                # Reread only after an uncertain commit, never add a normal post-debit wait.
+                committed_state = await self.repository.load_session(sid) if uncertain else transition.state
                 async with runtime.lock:
                     runtime.state = committed_state
                     runtime.pending.pop(event['seq'], None)
