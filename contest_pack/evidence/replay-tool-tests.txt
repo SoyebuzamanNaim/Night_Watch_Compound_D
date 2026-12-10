@@ -30,6 +30,6 @@ test_unknown_wave_rejected (test_replay_tool.ScheduleTests.test_unknown_wave_rej
 test_url_credentials_rejected (test_replay_tool.ScheduleTests.test_url_credentials_rejected) ... ok
 
 ----------------------------------------------------------------------
-Ran 30 tests in 1.330s
+Ran 30 tests in 1.250s
 
 OK

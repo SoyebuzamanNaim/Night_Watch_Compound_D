@@ -1,0 +1,6 @@
+{
+  "provider": "gemini",
+  "synthetic_rule_output": [
+    "{\"rules\":[{\"id\":\"depth-2\",\"root\":1,\"nodes\":[{\"node_id\":1,\"kind\":\"not\",\"child\":2},{\"node_id\":2,\"kind\":\"leaf\",\"fact\":\"event.amount\",\"op\":\"gte\",\"value_json\":\"7\"}],\"then\":{\"decision\":\"HOLD\",\"reason\":\"ACCOUNT_TAKEOVER\",\"freeze\":false},\"stop\":false}]}"
+  ]
+}

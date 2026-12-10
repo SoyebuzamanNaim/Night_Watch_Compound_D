@@ -1,0 +1,34 @@
+{
+  "status": "CONFIGURED_TWO_CHECKS_OBSERVED",
+  "verified_at": "2026-12-10T14:42:10.409653+00:00",
+  "provider": "UptimeRobot",
+  "account_plan": "FREE",
+  "monitor_id": 804980926,
+  "url": "https://night-watch-58zk.onrender.com/health",
+  "type": "KEYWORD",
+  "http_method": "GET",
+  "interval_seconds": 300,
+  "keyword": "\"ok\"",
+  "keyword_type": "ALERT_NOT_EXISTS",
+  "status_observed": "UP",
+  "first_response_ms": 560,
+  "scheduled_second_check": "OBSERVED successful527ms response in next300secondbucket",
+  "alert_contact": "existing active account email contact id9138927; address omitted",
+  "previous_user_created_http_monitor": {
+    "id": 804980912,
+    "action": "corrected root404 URL tohealth then paused redundant HTTP/HEAD monitor; FreeKeywordGET monitor is active"
+  },
+  "limitations": "Independent external checks observe health and may prevent normal idle spin-down; no uptime/quota/8second guarantee.",
+  "observed_response_buckets": [
+    [
+      1796913300,
+      560
+    ],
+    [
+      1796913600,
+      527
+    ]
+  ],
+  "bucket_seconds": 300,
+  "bucket_note": "Provider aggregate bucket timestamps, not invented exact request timestamps"
+}

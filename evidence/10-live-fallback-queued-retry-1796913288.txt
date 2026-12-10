@@ -1,0 +1,3 @@
+Rule compiler attempt failed provider=gemini model=gemini-3.5-flash-lite category=TimeoutError http_status=None validation=None
+groq night0-start cold PASS 6120.897 ms
+groq night0-start warm PASS 1502.16 ms

@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\n  \"rules\": [\n    {\n      \"id\": \"depth-2\",\n      \"root\": 2,\n      \"stop\": false,\n      \"nodes\": [\n        {\n          \"node_id\": 1,\n          \"kind\": \"leaf\",\n          \"fact\": \"event.amount\",\n          \"op\": \"gte\",\n          \"value_json\": \"7\"\n        },\n        {\n          \"node_id\": 2,\n          \"kind\": \"not\",\n          \"child\": 1\n        }\n      ],\n      \"then\": {\n        \"decision\": \"HOLD\",\n        \"reason\": \"ACCOUNT_TAKEOVER\",\n        \"freeze\": false\n      }\n    }\n  ]\n}"
+}

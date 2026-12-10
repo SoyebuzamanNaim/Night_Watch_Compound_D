@@ -1,0 +1,187 @@
+{
+  "tool": "NightWatchFixtureClient/1",
+  "checked_at_utc": "2026-12-10T14:34:50.218725+00:00",
+  "base_url": "https://night-watch-58zk.onrender.com",
+  "candidate_commit": "4c3f04d8ea40a66cf4f3dd129ff0c7a70aacf888",
+  "reference_night": "P-03",
+  "session_ids_preserved": false,
+  "session_prefix": "render-release-retry-20261210",
+  "scope": "Supplied fixture automated HTTP/graded-field checks only",
+  "explanation_faithfulness": "MANUAL_REVIEW_REQUIRED",
+  "hidden_tests": "NOT_AVAILABLE_NOT_RUN",
+  "health": {
+    "passed": true,
+    "attempts": 1,
+    "status": 200,
+    "body": {
+      "status": "ok"
+    },
+    "elapsed_ms": 141.611,
+    "error": null,
+    "total_readiness_ms": 141.633
+  },
+  "dispatch_order": [
+    1,
+    2,
+    4,
+    3,
+    5,
+    6,
+    7
+  ],
+  "dispatch_order_scope": "Client submission order; remote arrival/buffering needs server evidence",
+  "deliveries": [
+    {
+      "delivery_index": 0,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 1,
+      "type": "SESSION_START",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 83.499,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "delivery_index": 1,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 2,
+      "type": "LOGIN",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 75.767,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "delivery_index": 2,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 3,
+      "type": "LOGIN",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 122.65,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "delivery_index": 3,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 4,
+      "type": "SIM_SWAP",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 73.878,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "delivery_index": 4,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 5,
+      "type": "RULES_UPDATE",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 77.937,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "delivery_index": 5,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 6,
+      "type": "TRANSFER",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "balance_after": 65000,
+        "decision": "HOLD",
+        "explanation": "HOLD: matched rules R-ATO-03; reasons ACCOUNT_TAKEOVER; facts: {\"counterparty.is_new\":true,\"f.failed_logins_45m\":2,\"f.mins_since_sim_swap\":15,\"f.out_count_10m\":0}; available balance 65000 Taka.",
+        "facts": {
+          "counterparty.is_new": true,
+          "f.failed_logins_45m": 2,
+          "f.mins_since_sim_swap": 15,
+          "f.out_count_10m": 0
+        },
+        "matched_rules": [
+          "R-ATO-03"
+        ],
+        "reason_codes": [
+          "ACCOUNT_TAKEOVER"
+        ]
+      },
+      "elapsed_ms": 79.378,
+      "passed": true,
+      "differences": []
+    },
+    {
+      "delivery_index": 6,
+      "session_id": "render-release-retry-20261210:S-014",
+      "seq": 7,
+      "type": "SESSION_END",
+      "expected_status": 200,
+      "observed_status": 200,
+      "observed_body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 75.312,
+      "passed": true,
+      "differences": []
+    }
+  ],
+  "passed": true,
+  "summary": {
+    "deliveries": 7,
+    "passed": 7,
+    "failed": 0,
+    "max_elapsed_ms": 122.65,
+    "p50_elapsed_ms": 77.937,
+    "note": "Latency covers this fixture, not the full required burst/concurrent-session workload."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "started": "2026-12-10T13:38:02.967048+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "2dce6b92d02817cf0b6c3b4b9c05d197bfbe6539",
+  "compiler_version": "night-watch-compiler-1",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "case": "night0-update",
+      "source_hash": "450c506498dfd00c735c6cd9da52603cebc06e176a327c2e90998c8537c41080",
+      "rule_count": 2,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T13:38:02.997890+00:00",
+      "application_http_test": false,
+      "status": "FAIL",
+      "error": "CompilationFailure",
+      "compiler_elapsed_ms": 4097.16,
+      "elapsed_ms": 5598.783,
+      "simulated_queue_ms": 1500,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "TimeoutError",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 2802.894
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "FAIL",
+          "error": "invalid_json_or_envelope",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 1293.794
+        }
+      ],
+      "finished": "2026-12-10T13:38:08.596689+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "case": "night0-update",
+      "cache": "warm-L1-no-database",
+      "status": "NOT_RUN",
+      "reason": "cold_failure_no_cached_artifact"
+    }
+  ],
+  "settings_ms": {
+    "gemini": 2800,
+    "groq": 2000,
+    "compiler_total": 5200,
+    "commit_reserve": 800
+  },
+  "diagnostic_selected_cases": "night0-update",
+  "benchmark_intercase_delay_ms": 0,
+  "fault_injection": {
+    "primary": "timeout",
+    "real_groq_network": true,
+    "production_credentials_modified": false
+  },
+  "http_observations": [
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T13:38:08.595572+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "997",
+        "x-ratelimit-remaining-tokens": "3354",
+        "x-ratelimit-reset-requests": "4m19.2s",
+        "x-ratelimit-reset-tokens": "34.845s"
+      },
+      "usage": {
+        "prompt_tokens": 4443,
+        "completion_tokens": 593,
+        "total_tokens": 5036
+      }
+    }
+  ],
+  "finished": "2026-12-10T13:38:08.596910+00:00",
+  "status": "INCOMPLETE"
+}

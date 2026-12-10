@@ -1,0 +1,69 @@
+{
+  "source": {
+    "version": "literal-6",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "literal-6",
+        "priority": 1,
+        "enabled": true,
+        "text": "If the risk score is missing or null, hold it as a social engineering scam and keep checking the rest."
+      }
+    ]
+  },
+  "expected": [
+    {
+      "when": {
+        "fact": "__MISSING__",
+        "op": "is_missing",
+        "value": null
+      },
+      "then": {
+        "decision": "HOLD",
+        "reason": "SOCIAL_ENGINEERING_SCAM",
+        "freeze": false
+      },
+      "stop": false
+    }
+  ],
+  "actual": {
+    "version": "literal-6",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "literal-6",
+        "priority": 1,
+        "enabled": true,
+        "text": "If the risk score is missing or null, hold it as a social engineering scam and keep checking the rest.",
+        "when": {
+          "fact": "__MISSING__",
+          "op": "is_missing",
+          "value": null
+        },
+        "then": {
+          "decision": "HOLD",
+          "reason": "SOCIAL_ENGINEERING_SCAM",
+          "freeze": false
+        },
+        "stop": false
+      }
+    ],
+    "_compiler": {
+      "key": "0aac407e4377640e454e83aa6ca94aa447e856c22d99111427f586b786616dbf",
+      "source_hash": "5acfb235f8585670817a4862944a05462c11ad66b02abc990b88540220b23012",
+      "compiler_version": "night-watch-compiler-2",
+      "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+      "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "gemini_api_revision": "2026-05-20"
+    }
+  }
+}

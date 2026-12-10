@@ -1,0 +1,91 @@
+{
+  "source": {
+    "version": "depth-3",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "depth-3",
+        "priority": 1,
+        "enabled": true,
+        "text": "If it is not the case that both the amount is at least 7 Taka and the amount is less than 10 Taka, hold it as an account takeover and keep checking the rest."
+      }
+    ]
+  },
+  "expected": [
+    {
+      "when": {
+        "not": {
+          "all": [
+            {
+              "fact": "event.amount",
+              "op": "gte",
+              "value": 7
+            },
+            {
+              "fact": "event.amount",
+              "op": "lt",
+              "value": 10
+            }
+          ]
+        }
+      },
+      "then": {
+        "decision": "HOLD",
+        "reason": "ACCOUNT_TAKEOVER",
+        "freeze": false
+      },
+      "stop": false
+    }
+  ],
+  "actual": {
+    "version": "depth-3",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "depth-3",
+        "priority": 1,
+        "enabled": true,
+        "text": "If it is not the case that both the amount is at least 7 Taka and the amount is less than 10 Taka, hold it as an account takeover and keep checking the rest.",
+        "when": {
+          "not": {
+            "all": [
+              {
+                "fact": "event.amount",
+                "op": "gte",
+                "value": 7
+              },
+              {
+                "fact": "event.amount",
+                "op": "lt",
+                "value": 10
+              }
+            ]
+          }
+        },
+        "then": {
+          "decision": "HOLD",
+          "reason": "ACCOUNT_TAKEOVER",
+          "freeze": false
+        },
+        "stop": false
+      }
+    ],
+    "_compiler": {
+      "key": "7b8a2b9e5ba950911ef617f5921a0e51ad345a57665402bbcaefa6a2bfa71d2c",
+      "source_hash": "7916e9c63f66a3f7107644317a4e9ee59c5c334f45471ae33252f18674a0c8c3",
+      "compiler_version": "night-watch-compiler-2",
+      "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+      "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "gemini_api_revision": "2026-05-20"
+    }
+  }
+}

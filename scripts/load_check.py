@@ -315,7 +315,7 @@ class Benchmark:
             task = asyncio.create_task(self.request('empty_rules_burst_30',
                                        'burst-duplicate' if duplicate else 'burst-reversed', e, expected))
             tasks.append((session, e, duplicate, task))
-            await asyncio.sleep(.001)
+            # Schedule the whole burst in one turn; per-task sleeps add client jitter.
         await asyncio.gather(*(task for _, _, _, task in tasks))
         # Compare duplicate bodies to the application's own first response, including explanation/facts.
         for session in sessions:

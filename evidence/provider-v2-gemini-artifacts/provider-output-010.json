@@ -1,0 +1,6 @@
+{
+  "provider": "gemini",
+  "synthetic_rule_output": [
+    "{\"rules\":[{\"id\":\"literal-6\",\"root\":1,\"nodes\":[{\"node_id\":1,\"kind\":\"leaf\",\"fact\":\"__MISSING__\",\"op\":\"is_missing\",\"value_json\":\"null\"}],\"then\":{\"decision\":\"HOLD\",\"reason\":\"SOCIAL_ENGINEERING_SCAM\",\"freeze\":false},\"stop\":false}]}"
+  ]
+}

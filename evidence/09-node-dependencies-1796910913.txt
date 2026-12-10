@@ -1,0 +1,3 @@
+night-watch-redis-client@ /home/naiminator/Codebase/Night_Watch_Compound_D/night-watch
+└── @upstash/redis@1.41.1
+

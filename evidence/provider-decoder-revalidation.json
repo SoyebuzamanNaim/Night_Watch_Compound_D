@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-10T14:01:07.164822+00:00",
+  "status": "PASS",
+  "kind": "archived-live-response-revalidation-no-provider-call",
+  "original_report": "evidence/provider-groq-120b-2500-remaining.json",
+  "original_case": "depth-4",
+  "artifact": "evidence/provider-groq-120b-2500-artifacts/provider-output-005.json",
+  "normalization": "coalesce only recursively type-identical repeated object members; reject conflicts",
+  "ast_golden_pass": true
+}

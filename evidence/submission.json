@@ -1,0 +1,66 @@
+{
+  "status": "PREPARED_NOT_SUBMITTED",
+  "base_url": "https://night-watch-58zk.onrender.com",
+  "repository_url": "https://github.com/SoyebuzamanNaim/Night_Watch_Compound_D",
+  "repository_access": "PUBLIC verified viaGitHubCLI",
+  "deployed_sha": "4c3f04d8ea40a66cf4f3dd129ff0c7a70aacf888",
+  "render_service_id": "srv-dcdbf8gm7kps73b5s9fg",
+  "deployment_observed_live_at": "2026-12-10T14:32:19.839793Z",
+  "database_schema_version": 1,
+  "models": {
+    "gemini_primary": "gemini-3.5-flash-lite",
+    "groq_fallback": "openai/gpt-oss-120b"
+  },
+  "monitor": {
+    "provider": "UptimeRobot",
+    "id": 804980926,
+    "type": "KEYWORD",
+    "method": "GET",
+    "interval_seconds": 300,
+    "keyword": "\"ok\"",
+    "status": "UP; two successful scheduled response observations in separate300secondbuckets"
+  },
+  "release_code_sha": "4c3f04d8ea40a66cf4f3dd129ff0c7a70aacf888",
+  "prepared_at": "2026-12-10T14:42:10.409653+00:00",
+  "freeze_cutoff": "2026-12-10T22:00:00+06:00",
+  "keep_unchanged_until": "2026-12-14T22:00:00+06:00",
+  "auto_deploy": "off",
+  "blueprint_auto_sync": false,
+  "video": {
+    "status": "SCRIPT_PREPARED_NOT_RECORDED",
+    "url": null,
+    "script": "docs/explanation-video-script.md"
+  },
+  "submission": {
+    "portal_url": null,
+    "team_id": null,
+    "receipt": null,
+    "authorized": false,
+    "status": "NOT_SUBMITTED"
+  },
+  "checks": {
+    "application_tests": "496PASS including2liveSupabasetests",
+    "hosted_sample": "freshretry7/7PASS; first6/7failurepreserved",
+    "hosted_duplicate": "7/7exactstoredstatus/bodyPASS",
+    "hosted_restart": "PASS completedNight0replay7/7 and open-session exactwirebyte replay/continuation/gaps aftersameSHAprocessreplacement",
+    "hosted_baseline": "555/555PASS no8stimeouts",
+    "hosted_full_provider_load": "FAIL20checks/645requests;10rulesupdate422; no8stimeouts",
+    "real_fallback": "PASS injectedprimarytimeout\u2192realGroq with1500msqueue,total6120.897ms",
+    "provider_corpus": "PARTIAL13/15Groqfinalcold; GeminiV29/15at2800ms",
+    "hidden_tests": "NOT_AVAILABLE_NOT_RUN",
+    "workspace_remaining_free_allowances": "NOT_VERIFIED; Dashboardcheckrequired"
+  },
+  "reports": [
+    "evidence/render-deployment.json",
+    "evidence/night0-render-retry.json",
+    "evidence/night0-render-after-restart.json",
+    "evidence/load-render-empty-retry.json",
+    "evidence/load-render-full.json",
+    "evidence/fallback-live-final.json",
+    "evidence/provider-benchmark.json",
+    "evidence/uptime-monitor.json",
+    "evidence/secret-scan.json",
+    "evidence/test-ledger.jsonl",
+    "evidence/hosted-recovery.json"
+  ]
+}

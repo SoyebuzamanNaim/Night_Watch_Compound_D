@@ -1,0 +1,6 @@
+{
+  "provider": "gemini",
+  "synthetic_rule_output": [
+    "{\"rules\":[{\"id\":\"literal-4\",\"root\":1,\"nodes\":[{\"node_id\":1,\"kind\":\"all\",\"children\":[]}],\"then\":{\"decision\":\"HOLD\",\"reason\":\"DORMANT_REACTIVATION\",\"freeze\":false},\"stop\":false}]}"
+  ]
+}

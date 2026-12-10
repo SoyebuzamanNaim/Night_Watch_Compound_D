@@ -1,0 +1,69 @@
+{
+  "source": {
+    "version": "literal-2",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "literal-2",
+        "priority": 1,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 17 minutes before this one is at least 2, decline it as mule activity and keep checking the rest."
+      }
+    ]
+  },
+  "expected": [
+    {
+      "when": {
+        "fact": "__MISSING__",
+        "op": "gte",
+        "value": 2
+      },
+      "then": {
+        "decision": "DECLINE",
+        "reason": "MULE_ACTIVITY",
+        "freeze": false
+      },
+      "stop": false
+    }
+  ],
+  "actual": {
+    "version": "literal-2",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "literal-2",
+        "priority": 1,
+        "enabled": true,
+        "text": "If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 17 minutes before this one is at least 2, decline it as mule activity and keep checking the rest.",
+        "when": {
+          "fact": "__MISSING__",
+          "op": "gte",
+          "value": 2
+        },
+        "then": {
+          "decision": "DECLINE",
+          "reason": "MULE_ACTIVITY",
+          "freeze": false
+        },
+        "stop": false
+      }
+    ],
+    "_compiler": {
+      "key": "e011c438f669ee129ab8c23e511c01be32d4c6ce943fd40bf7a5fcd35350ed9e",
+      "source_hash": "3d79b743bde38510f03def86df5554da45e2905a61be00f6f8a4ffc861b27278",
+      "compiler_version": "night-watch-compiler-2",
+      "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+      "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "gemini_api_revision": "2026-05-20"
+    }
+  }
+}

@@ -2,6 +2,10 @@
 
 A FastAPI implementation of the Mission 01 banking-event API. PostgreSQL stores accepted events, session state and exact replies. Gemini compiles English rules; Groq is the bounded fallback. Every payment decision and explanation is deterministic Python.
 
+Live API: https://night-watch-58zk.onrender.com · Health: https://night-watch-58zk.onrender.com/health
+
+Render Free Singapore deployment is verified. See [release evidence](evidence/render-deployment.json) for the exact deployed SHA and [handoff](docs/handoff.md) for passed checks and remaining provider reliability failures.
+
 ## Run
 
 Use Python **3.12.13**. Dependencies and transitive versions are pinned in `requirements.txt` and `requirements-dev.txt`.
@@ -35,7 +39,7 @@ Actual Supabase tests require credentials in ignored `.env.secrets` and explicit
 
 ```sh
 RUN_SUPABASE_TESTS=1 .venv/bin/python -m pytest -q
-.venv/bin/python scripts/provider_smoke.py --help
+.venv/bin/python -m scripts.provider_smoke --help
 .venv/bin/python contest_pack/tools/replay_night.py --base-url http://127.0.0.1:8000 --fixture contest_pack/sources/Night_Watch_Night_0.json --report evidence/night0.json
 .venv/bin/python scripts/load_check.py --base-url http://127.0.0.1:8000 --report evidence/load-local.json
 ```
@@ -56,7 +60,7 @@ The initial configured candidates are `gemini-3.5-flash-lite` and Groq `openai/g
 
 ## Deployment and freeze
 
-`render.yaml` describes one **Render Free** Python web service, one worker, `/health` readiness and automatic deployments off. Supabase is the durable database; the intended region is Singapore. Apply migrations explicitly before startup. Do not use a paid pre-deploy job.
+`render.yaml` describes one **Render Free** Python web service, one worker, `/health` readiness and automatic deployments off. Supabase is the durable database; the verified region is Singapore. Apply migrations explicitly before startup. Do not use a paid pre-deploy job.
 
 External monitoring must be an actual UptimeRobot Free Keyword monitor: GET `/health`, five-minute interval, keyword `"ok"`. Configuration alone is not an observed monitor check or an uptime guarantee. See [deployment instructions](contest_pack/deployment/RENDER_SUPABASE_UPTIME.md).
 

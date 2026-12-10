@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "environment": "hosted Render HTTPS + Supabase",
+  "checks": [
+    "open session survives process replacement",
+    "duplicate exact stored HTTP body bytes and status",
+    "continuation debit preserves prior balance",
+    "400 does not consume seq",
+    "409 payload mismatch does not mutate accepted event",
+    "missingseq4 gap skip then late409"
+  ],
+  "before_restart": [
+    {
+      "seq": 1,
+      "type": "SESSION_START",
+      "http_status": 200,
+      "body": {
+        "actions": [],
+        "decision": "ACK",
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 366.843
+    },
+    {
+      "seq": 2,
+      "type": "BILL_PAY",
+      "http_status": 200,
+      "body": {
+        "actions": [],
+        "balance_after": 79993,
+        "decision": "APPROVE",
+        "explanation": "APPROVE: the live ruleset default (no rule matched); reasons NONE; facts: {}; available balance 79993 Taka.",
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 142.462
+    },
+    {
+      "seq": 3,
+      "type": "BILL_PAY",
+      "http_status": 400,
+      "body": {
+        "error": "INVALID_FIELD"
+      },
+      "elapsed_ms": 78.077
+    },
+    {
+      "seq": 2,
+      "type": "BILL_PAY",
+      "http_status": 409,
+      "body": {
+        "error": "PAYLOAD_MISMATCH"
+      },
+      "elapsed_ms": 87.831
+    }
+  ],
+  "after_restart": [
+    {
+      "seq": 2,
+      "type": "BILL_PAY",
+      "http_status": 200,
+      "body": {
+        "actions": [],
+        "balance_after": 79993,
+        "decision": "APPROVE",
+        "explanation": "APPROVE: the live ruleset default (no rule matched); reasons NONE; facts: {}; available balance 79993 Taka.",
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 281.434
+    },
+    {
+      "seq": 3,
+      "type": "BILL_PAY",
+      "http_status": 200,
+      "body": {
+        "actions": [],
+        "balance_after": 79992,
+        "decision": "APPROVE",
+        "explanation": "APPROVE: the live ruleset default (no rule matched); reasons NONE; facts: {}; available balance 79992 Taka.",
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 140.85
+    },
+    {
+      "seq": 5,
+      "type": "BILL_PAY",
+      "http_status": 200,
+      "body": {
+        "actions": [],
+        "balance_after": 79990,
+        "decision": "APPROVE",
+        "explanation": "APPROVE: the live ruleset default (no rule matched); reasons NONE; facts: {}; available balance 79990 Taka.",
+        "facts": {},
+        "matched_rules": [],
+        "reason_codes": [
+          "NONE"
+        ]
+      },
+      "elapsed_ms": 1635.081
+    },
+    {
+      "seq": 4,
+      "type": "BILL_PAY",
+      "http_status": 409,
+      "body": {
+        "error": "STALE_SEQ"
+      },
+      "elapsed_ms": 71.331
+    }
+  ]
+}

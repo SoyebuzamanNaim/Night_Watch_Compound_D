@@ -1,0 +1,6 @@
+{
+  "provider": "gemini",
+  "synthetic_rule_output": [
+    "{\n  \"rules\": [\n    {\n      \"id\": \"literal-2\",\n      \"root\": 1,\n      \"nodes\": [\n        {\n          \"node_id\": 1,\n          \"kind\": \"leaf\",\n          \"fact\": \"f.out_count_17m\",\n          \"op\": \"gte\",\n          \"value_json\": \"2\"\n        }\n      ],\n      \"then\": {\n        \"decision\": \"DECLINE\",\n        \"reason\": \"MULE_ACTIVITY\",\n        \"freeze\": false\n      },\n      \"stop\": false\n    }\n  ]\n}"
+  ]
+}

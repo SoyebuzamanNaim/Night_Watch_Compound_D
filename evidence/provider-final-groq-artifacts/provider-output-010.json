@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\n  \"rules\": [\n    {\n      \"id\": \"literal-5\",\n      \"root\": 1,\n      \"stop\": false,\n      \"nodes\": [\n        {\n          \"node_id\": 1,\n          \"kind\": \"leaf\",\n          \"fact\": \"event.amount\",\n          \"op\": \"in\",\n          \"value_json\": \"[]\"\n        }\n      ],\n      \"then\": {\n        \"decision\": \"APPROVE\",\n        \"reason\": \"NONE\",\n        \"freeze\": false\n      }\n    }\n  ]\n}"
+}

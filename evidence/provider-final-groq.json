@@ -1,0 +1,1405 @@
+{
+  "started": "2026-12-10T14:17:13.965682+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "416f1dc7133682b5337e88cf0e7e1d9e3e3b3630",
+  "compiler_version": "night-watch-compiler-2",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+  "implementation_hashes": {
+    "app/compiler/__init__.py": "d809acbd8166b105ba2c0a93566bccd30b7b63cb29f272731fcbf47af132ad1c",
+    "app/compiler/providers.py": "36cd00b5720043fea193930158fef73f0e7abd43f69ed7b1a57093f583e4d441",
+    "app/compiler/validation.py": "59250108e0de2f72acf1c434404681c8005cd0cd0779db9afb2cec022423e775",
+    "app/compiler/schema.py": "381266e6cb9cdb01d0b219423498e611649c39d4c9669f6a8bc1cff542f875ab",
+    "scripts/provider_smoke.py": "4710b3d9ae7acaa10a73e851867c11f626cc8412b1757db9ec3ae70746cba9f9"
+  },
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "simple-large-integer",
+      "source_hash": "c01ec291976852c6def685ecdced4c3594cc2e3aae92eab50354c4d1879fa761",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:17:13.998284+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "06f7287495d62a0cd95fe0746f370f77a7d84b2729b7848449f1ffcb35edf150",
+        "source_hash": "c01ec291976852c6def685ecdced4c3594cc2e3aae92eab50354c4d1879fa761",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/simple-large-integer-cold.json",
+      "compiler_elapsed_ms": 1078.848,
+      "elapsed_ms": 1078.852,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 18.1
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1060.072
+        }
+      ],
+      "finished": "2026-12-10T14:17:15.077150+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "simple-large-integer",
+      "source_hash": "c01ec291976852c6def685ecdced4c3594cc2e3aae92eab50354c4d1879fa761",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:17:15.077424+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "06f7287495d62a0cd95fe0746f370f77a7d84b2729b7848449f1ffcb35edf150",
+        "source_hash": "c01ec291976852c6def685ecdced4c3594cc2e3aae92eab50354c4d1879fa761",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/simple-large-integer-warm.json",
+      "compiler_elapsed_ms": 0.45,
+      "elapsed_ms": 0.454,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:17:15.077899+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "night0-start",
+      "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:18:00.122593+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "6b3d101ad002cd1b3ee26a73c6b6adc45a39a0e9d4e370cfb906e00380297e4c",
+        "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/night0-start-cold.json",
+      "compiler_elapsed_ms": 2075.602,
+      "elapsed_ms": 2075.605,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.026
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 2074.849
+        }
+      ],
+      "finished": "2026-12-10T14:18:02.198213+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "night0-start",
+      "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:18:02.198611+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "6b3d101ad002cd1b3ee26a73c6b6adc45a39a0e9d4e370cfb906e00380297e4c",
+        "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/night0-start-warm.json",
+      "compiler_elapsed_ms": 0.723,
+      "elapsed_ms": 0.727,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:18:02.199351+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "night0-update",
+      "source_hash": "450c506498dfd00c735c6cd9da52603cebc06e176a327c2e90998c8537c41080",
+      "rule_count": 2,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:18:47.204173+00:00",
+      "application_http_test": false,
+      "status": "FAIL",
+      "error": "CompilationFailure",
+      "compiler_elapsed_ms": 2504.204,
+      "elapsed_ms": 2504.21,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.023
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "FAIL",
+          "error": "TimeoutError",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 2503.749
+        }
+      ],
+      "finished": "2026-12-10T14:18:49.708402+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "night0-update",
+      "cache": "warm-L1-no-database",
+      "status": "NOT_RUN",
+      "reason": "cold_failure_no_cached_artifact"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-1",
+      "source_hash": "0f1ed18e05324d19852d3fec6387b352d496eb9dfa65d62a9446c71a67306466",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:19:34.753608+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "c295b77325ef28d14d201f1299012afb56e5748ca928c23d4fa1643d43a3da8d",
+        "source_hash": "0f1ed18e05324d19852d3fec6387b352d496eb9dfa65d62a9446c71a67306466",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-1-cold.json",
+      "compiler_elapsed_ms": 971.783,
+      "elapsed_ms": 971.786,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.022
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 971.192
+        }
+      ],
+      "finished": "2026-12-10T14:19:35.725410+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-1",
+      "source_hash": "0f1ed18e05324d19852d3fec6387b352d496eb9dfa65d62a9446c71a67306466",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:19:35.725910+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "c295b77325ef28d14d201f1299012afb56e5748ca928c23d4fa1643d43a3da8d",
+        "source_hash": "0f1ed18e05324d19852d3fec6387b352d496eb9dfa65d62a9446c71a67306466",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-1-warm.json",
+      "compiler_elapsed_ms": 0.397,
+      "elapsed_ms": 0.401,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:19:35.726321+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-2",
+      "source_hash": "f1ab3608af598a7a7e91ccc0e814824aa1dfbb6dd1e559512860b660318b6a0b",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:25:59.261027+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "ff10e9a968c665fc72dbc6269d6bd5cf99ed173fb738e2fbc481b05d7c52e53b",
+        "source_hash": "f1ab3608af598a7a7e91ccc0e814824aa1dfbb6dd1e559512860b660318b6a0b",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-2-cold.json",
+      "compiler_elapsed_ms": 1727.012,
+      "elapsed_ms": 1727.016,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 18.411
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1707.948
+        }
+      ],
+      "finished": "2026-12-10T14:26:00.988057+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-2",
+      "source_hash": "f1ab3608af598a7a7e91ccc0e814824aa1dfbb6dd1e559512860b660318b6a0b",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:26:00.988676+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "ff10e9a968c665fc72dbc6269d6bd5cf99ed173fb738e2fbc481b05d7c52e53b",
+        "source_hash": "f1ab3608af598a7a7e91ccc0e814824aa1dfbb6dd1e559512860b660318b6a0b",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-2-warm.json",
+      "compiler_elapsed_ms": 0.424,
+      "elapsed_ms": 0.428,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:26:00.989116+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-3",
+      "source_hash": "7916e9c63f66a3f7107644317a4e9ee59c5c334f45471ae33252f18674a0c8c3",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:26:46.036577+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "da7950013275831e1199e1447f2a31a02c755f2abae60f4b16030bf1195eff9c",
+        "source_hash": "7916e9c63f66a3f7107644317a4e9ee59c5c334f45471ae33252f18674a0c8c3",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-3-cold.json",
+      "compiler_elapsed_ms": 1172.367,
+      "elapsed_ms": 1172.372,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.026
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1171.504
+        }
+      ],
+      "finished": "2026-12-10T14:26:47.208966+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-3",
+      "source_hash": "7916e9c63f66a3f7107644317a4e9ee59c5c334f45471ae33252f18674a0c8c3",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:26:47.209773+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "da7950013275831e1199e1447f2a31a02c755f2abae60f4b16030bf1195eff9c",
+        "source_hash": "7916e9c63f66a3f7107644317a4e9ee59c5c334f45471ae33252f18674a0c8c3",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-3-warm.json",
+      "compiler_elapsed_ms": 0.729,
+      "elapsed_ms": 0.736,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:26:47.210524+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-4",
+      "source_hash": "8f295b9a12b8ded14bf92d28cb87e3acc2cb5c8e3b4b323b9ae20a749e578722",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:27:32.256540+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "47c76700555bca74d5d8ee7d889e8993c08b38383c6527149c4f68ae03c65e15",
+        "source_hash": "8f295b9a12b8ded14bf92d28cb87e3acc2cb5c8e3b4b323b9ae20a749e578722",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-4-cold.json",
+      "compiler_elapsed_ms": 1981.39,
+      "elapsed_ms": 1981.422,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.024
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1980.674
+        }
+      ],
+      "finished": "2026-12-10T14:27:34.237979+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-4",
+      "source_hash": "8f295b9a12b8ded14bf92d28cb87e3acc2cb5c8e3b4b323b9ae20a749e578722",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:27:34.238866+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "47c76700555bca74d5d8ee7d889e8993c08b38383c6527149c4f68ae03c65e15",
+        "source_hash": "8f295b9a12b8ded14bf92d28cb87e3acc2cb5c8e3b4b323b9ae20a749e578722",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/depth-4-warm.json",
+      "compiler_elapsed_ms": 0.601,
+      "elapsed_ms": 0.606,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:27:34.239488+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-5",
+      "source_hash": "ec4978a46885945019de36ee8cf550b968b0662c89bb72dff2c7a64bf7a1d46f",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:28:19.285591+00:00",
+      "application_http_test": false,
+      "status": "FAIL",
+      "error": "CompilationFailure",
+      "compiler_elapsed_ms": 2502.781,
+      "elapsed_ms": 2502.787,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.023
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "FAIL",
+          "error": "TimeoutError",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 2502.303
+        }
+      ],
+      "finished": "2026-12-10T14:28:21.788398+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "depth-5",
+      "cache": "warm-L1-no-database",
+      "status": "NOT_RUN",
+      "reason": "cold_failure_no_cached_artifact"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-1",
+      "source_hash": "ca87b44c5f6e079cef2cbe1799dbcac83de77f85183d4282291caa4fbc5e241d",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:29:06.834533+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "f6e0e92bca6cdcf1cd8e20035d40309f834642a4eb3f5da8bf6ddeeffc8fda67",
+        "source_hash": "ca87b44c5f6e079cef2cbe1799dbcac83de77f85183d4282291caa4fbc5e241d",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-1-cold.json",
+      "compiler_elapsed_ms": 1361.716,
+      "elapsed_ms": 1361.72,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.024
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1361.124
+        }
+      ],
+      "finished": "2026-12-10T14:29:08.196269+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-1",
+      "source_hash": "ca87b44c5f6e079cef2cbe1799dbcac83de77f85183d4282291caa4fbc5e241d",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:29:08.197137+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "f6e0e92bca6cdcf1cd8e20035d40309f834642a4eb3f5da8bf6ddeeffc8fda67",
+        "source_hash": "ca87b44c5f6e079cef2cbe1799dbcac83de77f85183d4282291caa4fbc5e241d",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-1-warm.json",
+      "compiler_elapsed_ms": 0.726,
+      "elapsed_ms": 0.73,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:29:08.197877+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-2",
+      "source_hash": "3d79b743bde38510f03def86df5554da45e2905a61be00f6f8a4ffc861b27278",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:29:53.244566+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "e011c438f669ee129ab8c23e511c01be32d4c6ce943fd40bf7a5fcd35350ed9e",
+        "source_hash": "3d79b743bde38510f03def86df5554da45e2905a61be00f6f8a4ffc861b27278",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-2-cold.json",
+      "compiler_elapsed_ms": 1302.845,
+      "elapsed_ms": 1302.849,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.021
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1302.285
+        }
+      ],
+      "finished": "2026-12-10T14:29:54.547437+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-2",
+      "source_hash": "3d79b743bde38510f03def86df5554da45e2905a61be00f6f8a4ffc861b27278",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:29:54.548446+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "e011c438f669ee129ab8c23e511c01be32d4c6ce943fd40bf7a5fcd35350ed9e",
+        "source_hash": "3d79b743bde38510f03def86df5554da45e2905a61be00f6f8a4ffc861b27278",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-2-warm.json",
+      "compiler_elapsed_ms": 0.535,
+      "elapsed_ms": 0.54,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:29:54.548998+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-3",
+      "source_hash": "55f394b1a709386398c622b08d27f96214d167e5a9fd0c799f1f9dcdafc0fc26",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:30:39.595550+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "8dc5ffec74276b66d77704e50e226078b75fe1975bd01b604cbf5ce1a742c8a3",
+        "source_hash": "55f394b1a709386398c622b08d27f96214d167e5a9fd0c799f1f9dcdafc0fc26",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-3-cold.json",
+      "compiler_elapsed_ms": 1596.241,
+      "elapsed_ms": 1596.245,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.022
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1595.665
+        }
+      ],
+      "finished": "2026-12-10T14:30:41.191813+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-3",
+      "source_hash": "55f394b1a709386398c622b08d27f96214d167e5a9fd0c799f1f9dcdafc0fc26",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:30:41.193416+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "8dc5ffec74276b66d77704e50e226078b75fe1975bd01b604cbf5ce1a742c8a3",
+        "source_hash": "55f394b1a709386398c622b08d27f96214d167e5a9fd0c799f1f9dcdafc0fc26",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-3-warm.json",
+      "compiler_elapsed_ms": 0.56,
+      "elapsed_ms": 0.564,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:30:41.193994+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-4",
+      "source_hash": "c3d9a20ec303f85076b3961620e16f8760032f89c3d3e5aad01cd642c3e00066",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:31:26.240568+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "03524b81120e41d940659c6f2520b952f3dd42dd3957c68f21e58fcf37b0d3f0",
+        "source_hash": "c3d9a20ec303f85076b3961620e16f8760032f89c3d3e5aad01cd642c3e00066",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-4-cold.json",
+      "compiler_elapsed_ms": 1003.405,
+      "elapsed_ms": 1003.409,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.021
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1002.852
+        }
+      ],
+      "finished": "2026-12-10T14:31:27.243993+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-4",
+      "source_hash": "c3d9a20ec303f85076b3961620e16f8760032f89c3d3e5aad01cd642c3e00066",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:31:27.245292+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "03524b81120e41d940659c6f2520b952f3dd42dd3957c68f21e58fcf37b0d3f0",
+        "source_hash": "c3d9a20ec303f85076b3961620e16f8760032f89c3d3e5aad01cd642c3e00066",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-4-warm.json",
+      "compiler_elapsed_ms": 0.42,
+      "elapsed_ms": 0.424,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:31:27.245751+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-5",
+      "source_hash": "3d18acac8040d8bb7ea09edd6aa9333e659153f998e1fd752f73a982c4570924",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:32:12.291529+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "2290e892b81289631d95ac313345ad319dbd95ad58d5204ea87c263969ad6290",
+        "source_hash": "3d18acac8040d8bb7ea09edd6aa9333e659153f998e1fd752f73a982c4570924",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-5-cold.json",
+      "compiler_elapsed_ms": 1095.77,
+      "elapsed_ms": 1095.774,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.022
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1095.214
+        }
+      ],
+      "finished": "2026-12-10T14:32:13.387319+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-5",
+      "source_hash": "3d18acac8040d8bb7ea09edd6aa9333e659153f998e1fd752f73a982c4570924",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:32:13.388479+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "2290e892b81289631d95ac313345ad319dbd95ad58d5204ea87c263969ad6290",
+        "source_hash": "3d18acac8040d8bb7ea09edd6aa9333e659153f998e1fd752f73a982c4570924",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-5-warm.json",
+      "compiler_elapsed_ms": 0.508,
+      "elapsed_ms": 0.512,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:32:13.389005+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-6",
+      "source_hash": "5acfb235f8585670817a4862944a05462c11ad66b02abc990b88540220b23012",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:32:58.435565+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "ed5bc79d95d1d8dfeab9e127daa29433d8b449f43063ffab4058c9dad23b9523",
+        "source_hash": "5acfb235f8585670817a4862944a05462c11ad66b02abc990b88540220b23012",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-6-cold.json",
+      "compiler_elapsed_ms": 1537.15,
+      "elapsed_ms": 1537.155,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.03
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1536.302
+        }
+      ],
+      "finished": "2026-12-10T14:32:59.972742+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-6",
+      "source_hash": "5acfb235f8585670817a4862944a05462c11ad66b02abc990b88540220b23012",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:32:59.974718+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "ed5bc79d95d1d8dfeab9e127daa29433d8b449f43063ffab4058c9dad23b9523",
+        "source_hash": "5acfb235f8585670817a4862944a05462c11ad66b02abc990b88540220b23012",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-6-warm.json",
+      "compiler_elapsed_ms": 0.611,
+      "elapsed_ms": 0.619,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:32:59.975361+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-7",
+      "source_hash": "d0d6abd1d13a6d7d637dbc5b6bd4952bf27c7ffd0b54c8a9c8c664ea7869f002",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:33:45.022546+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "728aecaadb9d2367b9839136b87ac91d3a4f1a64580c9176ad5f382cc88f31e0",
+        "source_hash": "d0d6abd1d13a6d7d637dbc5b6bd4952bf27c7ffd0b54c8a9c8c664ea7869f002",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-7-cold.json",
+      "compiler_elapsed_ms": 1261.614,
+      "elapsed_ms": 1261.618,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.029
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 1260.962
+        }
+      ],
+      "finished": "2026-12-10T14:33:46.284181+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "literal-7",
+      "source_hash": "d0d6abd1d13a6d7d637dbc5b6bd4952bf27c7ffd0b54c8a9c8c664ea7869f002",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:33:46.285533+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "728aecaadb9d2367b9839136b87ac91d3a4f1a64580c9176ad5f382cc88f31e0",
+        "source_hash": "d0d6abd1d13a6d7d637dbc5b6bd4952bf27c7ffd0b54c8a9c8c664ea7869f002",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/provider-final-groq-artifacts/literal-7-warm.json",
+      "compiler_elapsed_ms": 0.412,
+      "elapsed_ms": 0.415,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:33:46.285958+00:00"
+    }
+  ],
+  "settings_ms": {
+    "gemini": 2500,
+    "groq": 2500,
+    "compiler_total": 5200,
+    "commit_reserve": 800
+  },
+  "gemini_thinking_level": null,
+  "diagnostic_selected_cases": null,
+  "benchmark_intercase_delay_ms": 45000,
+  "fault_injection": {
+    "primary": null,
+    "real_groq_network": false,
+    "production_credentials_modified": false
+  },
+  "http_observations": [
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:17:15.074927+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "971",
+        "x-ratelimit-remaining-tokens": "3900",
+        "x-ratelimit-reset-requests": "41m45.6s",
+        "x-ratelimit-reset-tokens": "30.749s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-000.json",
+      "usage": {
+        "prompt_tokens": 3447,
+        "completion_tokens": 225,
+        "total_tokens": 3672
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:18:02.195328+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "970",
+        "x-ratelimit-remaining-tokens": "3892",
+        "x-ratelimit-reset-requests": "43m12s",
+        "x-ratelimit-reset-tokens": "30.81s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-001.json",
+      "usage": {
+        "prompt_tokens": 3519,
+        "completion_tokens": 687,
+        "total_tokens": 4206
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:19:35.723843+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "968",
+        "x-ratelimit-remaining-tokens": "4277",
+        "x-ratelimit-reset-requests": "46m4.8s",
+        "x-ratelimit-reset-tokens": "27.922s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-002.json",
+      "usage": {
+        "prompt_tokens": 3440,
+        "completion_tokens": 216,
+        "total_tokens": 3656
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:26:00.985570+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "971",
+        "x-ratelimit-remaining-tokens": "4136",
+        "x-ratelimit-reset-requests": "41m45.6s",
+        "x-ratelimit-reset-tokens": "28.98s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-003.json",
+      "usage": {
+        "prompt_tokens": 3446,
+        "completion_tokens": 256,
+        "total_tokens": 3702
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:26:47.205566+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "970",
+        "x-ratelimit-remaining-tokens": "4178",
+        "x-ratelimit-reset-requests": "43m12s",
+        "x-ratelimit-reset-tokens": "28.665s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-004.json",
+      "usage": {
+        "prompt_tokens": 3457,
+        "completion_tokens": 343,
+        "total_tokens": 3800
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:27:34.235299+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "969",
+        "x-ratelimit-remaining-tokens": "4182",
+        "x-ratelimit-reset-requests": "44m38.4s",
+        "x-ratelimit-reset-tokens": "28.635s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-005.json",
+      "usage": {
+        "prompt_tokens": 3475,
+        "completion_tokens": 447,
+        "total_tokens": 3922
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:29:08.194496+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "967",
+        "x-ratelimit-remaining-tokens": "4107",
+        "x-ratelimit-reset-requests": "47m31.2s",
+        "x-ratelimit-reset-tokens": "29.197s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-006.json",
+      "usage": {
+        "prompt_tokens": 3455,
+        "completion_tokens": 317,
+        "total_tokens": 3772
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:29:54.545744+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "966",
+        "x-ratelimit-remaining-tokens": "4086",
+        "x-ratelimit-reset-requests": "48m57.6s",
+        "x-ratelimit-reset-tokens": "29.355s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-007.json",
+      "usage": {
+        "prompt_tokens": 3467,
+        "completion_tokens": 271,
+        "total_tokens": 3738
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:30:41.190273+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "965",
+        "x-ratelimit-remaining-tokens": "4112",
+        "x-ratelimit-reset-requests": "50m24s",
+        "x-ratelimit-reset-tokens": "29.16s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-008.json",
+      "usage": {
+        "prompt_tokens": 3441,
+        "completion_tokens": 237,
+        "total_tokens": 3678
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:31:27.241906+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "964",
+        "x-ratelimit-remaining-tokens": "4298",
+        "x-ratelimit-reset-requests": "51m50.399s",
+        "x-ratelimit-reset-tokens": "27.765s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-009.json",
+      "usage": {
+        "prompt_tokens": 3446,
+        "completion_tokens": 207,
+        "total_tokens": 3653
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:32:13.385752+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "963",
+        "x-ratelimit-remaining-tokens": "4298",
+        "x-ratelimit-reset-requests": "53m16.799s",
+        "x-ratelimit-reset-tokens": "27.765s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-010.json",
+      "usage": {
+        "prompt_tokens": 3446,
+        "completion_tokens": 243,
+        "total_tokens": 3689
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:32:59.970234+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "961",
+        "x-ratelimit-remaining-tokens": "2055",
+        "x-ratelimit-reset-requests": "56m9.6s",
+        "x-ratelimit-reset-tokens": "44.587s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-011.json",
+      "usage": {
+        "prompt_tokens": 3439,
+        "completion_tokens": 294,
+        "total_tokens": 3733
+      }
+    },
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:33:46.282465+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "960",
+        "x-ratelimit-remaining-tokens": "4299",
+        "x-ratelimit-reset-requests": "57m36s",
+        "x-ratelimit-reset-tokens": "27.757s"
+      },
+      "model_output_artifact": "evidence/provider-final-groq-artifacts/provider-output-012.json",
+      "usage": {
+        "prompt_tokens": 3445,
+        "completion_tokens": 239,
+        "total_tokens": 3684
+      }
+    }
+  ],
+  "status": "INCOMPLETE",
+  "interruption_recovery": [
+    {
+      "resumed": "2026-12-10T14:25:59.231852+00:00",
+      "completed_cold_preserved": [
+        "depth-1",
+        "night0-start",
+        "night0-update",
+        "simple-large-integer"
+      ],
+      "remaining_cold_cases": [
+        "depth-2",
+        "depth-3",
+        "depth-4",
+        "depth-5",
+        "literal-1",
+        "literal-2",
+        "literal-3",
+        "literal-4",
+        "literal-5",
+        "literal-6",
+        "literal-7"
+      ],
+      "method": "Resume only remaining cases with original corpus/oracles/settings; completed cold and warm results preserved."
+    }
+  ],
+  "finished": "2026-12-10T14:33:46.287537+00:00"
+}

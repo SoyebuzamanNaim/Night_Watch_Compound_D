@@ -1,0 +1,150 @@
+{
+  "started": "2026-12-10T14:11:34.631258+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "416f1dc7133682b5337e88cf0e7e1d9e3e3b3630",
+  "compiler_version": "night-watch-compiler-2",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+  "implementation_hashes": {
+    "app/compiler/__init__.py": "d809acbd8166b105ba2c0a93566bccd30b7b63cb29f272731fcbf47af132ad1c",
+    "app/compiler/providers.py": "36cd00b5720043fea193930158fef73f0e7abd43f69ed7b1a57093f583e4d441",
+    "app/compiler/validation.py": "59250108e0de2f72acf1c434404681c8005cd0cd0779db9afb2cec022423e775",
+    "app/compiler/schema.py": "381266e6cb9cdb01d0b219423498e611649c39d4c9669f6a8bc1cff542f875ab",
+    "scripts/provider_smoke.py": "4710b3d9ae7acaa10a73e851867c11f626cc8412b1757db9ec3ae70746cba9f9"
+  },
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "case": "depth-5",
+      "source_hash": "ec4978a46885945019de36ee8cf550b968b0662c89bb72dff2c7a64bf7a1d46f",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:11:34.664132+00:00",
+      "application_http_test": false,
+      "status": "FAIL",
+      "error": "CompilationFailure",
+      "compiler_elapsed_ms": 1344.191,
+      "elapsed_ms": 1344.195,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "status": "FAIL",
+          "error": "http_error",
+          "validation_error": null,
+          "http_status": 503,
+          "elapsed_ms": 1343.801
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.033
+        }
+      ],
+      "finished": "2026-12-10T14:11:36.008345+00:00"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "case": "depth-5",
+      "cache": "warm-L1-no-database",
+      "status": "NOT_RUN",
+      "reason": "cold_failure_no_cached_artifact"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "case": "literal-2",
+      "source_hash": "3d79b743bde38510f03def86df5554da45e2905a61be00f6f8a4ffc861b27278",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:11:36.008811+00:00",
+      "application_http_test": false,
+      "status": "FAIL",
+      "error": "CompilationFailure",
+      "compiler_elapsed_ms": 824.978,
+      "elapsed_ms": 824.982,
+      "simulated_queue_ms": 0,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.8-flash",
+          "status": "FAIL",
+          "error": "http_error",
+          "validation_error": null,
+          "http_status": 503,
+          "elapsed_ms": 824.666
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-20b",
+          "status": "FAIL",
+          "error": "missing_credential",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 0.023
+        }
+      ],
+      "finished": "2026-12-10T14:11:36.833806+00:00"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "case": "literal-2",
+      "cache": "warm-L1-no-database",
+      "status": "NOT_RUN",
+      "reason": "cold_failure_no_cached_artifact"
+    }
+  ],
+  "settings_ms": {
+    "gemini": 2800,
+    "groq": 2000,
+    "compiler_total": 5200,
+    "commit_reserve": 800
+  },
+  "gemini_thinking_level": "low",
+  "diagnostic_selected_cases": "depth-5,literal-2",
+  "benchmark_intercase_delay_ms": 0,
+  "fault_injection": {
+    "primary": null,
+    "real_groq_network": false,
+    "production_credentials_modified": false
+  },
+  "http_observations": [
+    {
+      "provider": "gemini",
+      "http_status": 503,
+      "timestamp": "2026-12-10T14:11:36.007202+00:00",
+      "injected": false,
+      "rate_limits": {
+        "retry-after": "30"
+      }
+    },
+    {
+      "provider": "gemini",
+      "http_status": 503,
+      "timestamp": "2026-12-10T14:11:36.832758+00:00",
+      "injected": false,
+      "rate_limits": {
+        "retry-after": "30"
+      }
+    }
+  ],
+  "status": "INCOMPLETE",
+  "finished": "2026-12-10T14:11:36.834593+00:00"
+}

@@ -1,0 +1,6 @@
+{
+  "provider": "gemini",
+  "synthetic_rule_output": [
+    "{\"rules\":[{\"id\":\"literal-1\",\"root\":1,\"nodes\":[{\"node_id\":1,\"kind\":\"leaf\",\"fact\":\"event.memo\",\"op\":\"contains_any\",\"value_json\":\"[\\\"\\u09AC\\u09CB\\u09A8\\u09BE\\u09B8\\\", \\\" Cash \\\", \\\"e\\u0301\\\", \\\"\\\"]\"}],\"then\":{\"decision\":\"APPROVE\",\"reason\":\"NONE\",\"freeze\":false},\"stop\":false}]}"
+  ]
+}

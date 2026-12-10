@@ -1,0 +1,44 @@
+{
+  "status": "LIVE_VERIFIED",
+  "verified_at": "2026-12-10T14:42:10.409653+00:00",
+  "service_id": "srv-dcdbf8gm7kps73b5s9fg",
+  "deploy_id": "dep-dcdbf90m7kps73b5sb7g",
+  "blueprint_id": "exs-dcdbf4e1egvs73bcfu1g",
+  "base_url": "https://night-watch-58zk.onrender.com",
+  "deployed_sha": "4c3f04d8ea40a66cf4f3dd129ff0c7a70aacf888",
+  "plan": "free",
+  "region": "singapore",
+  "runtime": "python",
+  "instances": 1,
+  "workers": 1,
+  "auto_deploy": "off",
+  "auto_sync": false,
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ok"
+    }
+  },
+  "required_environment_keys_verified": [
+    "DATABASE_URL",
+    "GEMINI_API_KEY",
+    "GROQ_API_KEY",
+    "APP_ENV",
+    "ENABLE_REDIS",
+    "PYTHON_VERSION",
+    "GEMINI_MODEL",
+    "GROQ_MODEL",
+    "GEMINI_TIMEOUT_MS",
+    "GROQ_TIMEOUT_MS"
+  ],
+  "tls": "Supabase Session pooler5432 verify-full using committed publicCA; local absoluteCA path rewritten in memory",
+  "night0_first": "6/7PASS; preserved COMPILATION_FAILED422 after Gemini timeout and Groq unknown generatedkeyword",
+  "night0_fresh_retry": "7/7PASS max4911.064ms",
+  "monitor": "CONFIGURED_TWO_CHECKS_OBSERVED id804980926,560ms then527ms in separate300secondbuckets",
+  "restart": "PASS: two sameSHA process replacements; completedNight0 exactreplay7/7; open-session exactwirebytes replay and continuationbalances79993\u219279992\u219279990; missingseq4gap thenlate409",
+  "full_provider_load": "FAIL:645requests,635HTTP200/10HTTP422,20oraclefailures from failed rulesupdate plus later expectedhold mismatches; no8stimeouts; providercold5/5PASS, warm5/5PASS",
+  "empty_baseline": "PASS_BASELINE_ONLY:555/555HTTP200,5sessions100historyeach,30concurrentrequests; p50205.94ms/p95484.29ms/max1434.05ms",
+  "provider_fallback": "PASS development compiler probe injected2500ms primarytimeout\u2192real120B,1500msqueue,total6120.897ms; not hosted faultinjection",
+  "latest_verified_deploy_id": "dep-dcdbj0avcj2c73aik8t0",
+  "latest_deploy_live_at": "2026-12-10T14:40:13.370933Z"
+}

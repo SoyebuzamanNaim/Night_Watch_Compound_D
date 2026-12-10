@@ -1,0 +1,69 @@
+{
+  "source": {
+    "version": "smoke-v1",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "smoke-rule",
+        "priority": 7,
+        "enabled": true,
+        "text": "If the amount is at least 9007199254740993 Taka, hold it as an account takeover, and keep checking the rest."
+      }
+    ]
+  },
+  "expected": [
+    {
+      "when": {
+        "fact": "event.amount",
+        "op": "gte",
+        "value": 9007199254740993
+      },
+      "then": {
+        "decision": "HOLD",
+        "reason": "ACCOUNT_TAKEOVER",
+        "freeze": false
+      },
+      "stop": false
+    }
+  ],
+  "actual": {
+    "version": "smoke-v1",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "smoke-rule",
+        "priority": 7,
+        "enabled": true,
+        "text": "If the amount is at least 9007199254740993 Taka, hold it as an account takeover, and keep checking the rest.",
+        "when": {
+          "fact": "event.amount",
+          "op": "gte",
+          "value": 9007199254740993
+        },
+        "then": {
+          "decision": "HOLD",
+          "reason": "ACCOUNT_TAKEOVER",
+          "freeze": false
+        },
+        "stop": false
+      }
+    ],
+    "_compiler": {
+      "key": "ce2ff8aeb3815b43837d0fc9f30e61ab53f329440144ca21d8e6f76964ed4e67",
+      "source_hash": "c01ec291976852c6def685ecdced4c3594cc2e3aae92eab50354c4d1879fa761",
+      "compiler_version": "night-watch-compiler-2",
+      "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+      "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "gemini_api_revision": "2026-05-20"
+    }
+  }
+}

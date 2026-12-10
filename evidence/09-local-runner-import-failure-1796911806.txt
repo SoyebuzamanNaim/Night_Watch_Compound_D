@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/naiminator/Codebase/Night_Watch_Compound_D/night-watch/scripts/run_local.py", line 39, in <module>
+    asyncio.run(run())
+  File "/home/naiminator/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/home/naiminator/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/naiminator/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/home/naiminator/Codebase/Night_Watch_Compound_D/night-watch/scripts/run_local.py", line 23, in run
+    from app.main import create_app
+ModuleNotFoundError: No module named 'app'

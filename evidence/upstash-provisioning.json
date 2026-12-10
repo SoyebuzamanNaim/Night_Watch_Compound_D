@@ -17,5 +17,6 @@
   "sdk_initial_300ms_ping": "FAIL TimeoutError; preserved here; increased standalone client timeout to1000ms",
   "credentials": "REST URL/token saved directly from authenticated MCP response into mode0600 ignored .env and .env.secrets; never printed",
   "runtime_redis_enabled": false,
-  "benchmark": "NOT_RUN; no bank runtime enablement"
+  "benchmark": "NOT_RUN; no bank runtime enablement",
+  "sdk_ping": "PASS PONG at1000ms configured timeout"
 }

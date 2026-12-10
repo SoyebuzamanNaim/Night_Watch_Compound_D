@@ -1,0 +1,6 @@
+{
+  "provider": "gemini",
+  "synthetic_rule_output": [
+    "{\"rules\":[{\"id\":\"depth-4\",\"root\":1,\"nodes\":[{\"node_id\":1,\"kind\":\"all\",\"children\":[2,5]},{\"node_id\":2,\"kind\":\"not\",\"child\":3},{\"node_id\":3,\"kind\":\"all\",\"children\":[4,4]},{\"node_id\":4,\"kind\":\"leaf\",\"fact\":\"event.amount\",\"op\":\"gte\",\"value_json\":\"7\"},{\"node_id\":5,\"kind\":\"leaf\",\"fact\":\"event.amount\",\"op\":\"neq\",\"value_json\":\"9\"}],\"then\":{\"decision\":\"HOLD\",\"reason\":\"ACCOUNT_TAKEOVER\",\"freeze\":false},\"stop\":false}]}"
+  ]
+}

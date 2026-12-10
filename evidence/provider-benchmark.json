@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-12-10T13:55:32.217013+00:00",
+  "environment": "development-host-provider-benchmarks",
+  "status": "INCOMPLETE",
+  "mocked_provider_unit_tests": {
+    "passed": 130,
+    "command": ".venv/bin/python -m pytest -q tests/test_compiler_validation.py tests/test_provider_failover.py"
+  },
+  "runtime_defaults_changed": true,
+  "models": {
+    "primary": "gemini-3.5-flash-lite",
+    "fallback": "openai/gpt-oss-120b"
+  },
+  "reports": [
+    {
+      "path": "evidence/provider-extended-gemini.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 8,
+        "failed": 7,
+        "max_ms": 2805.11
+      },
+      "warm": {
+        "passed": 8,
+        "not_run": 7
+      },
+      "instruction_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-diagnostic-gemini-4000.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 1,
+        "failed": 5,
+        "max_ms": 6207.744
+      },
+      "warm": {
+        "passed": 1,
+        "not_run": 5
+      },
+      "instruction_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-groq-live.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 1,
+        "failed": 14,
+        "max_ms": 1044.857
+      },
+      "warm": {
+        "passed": 1,
+        "not_run": 14
+      },
+      "instruction_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-groq-paced.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 12,
+        "failed": 3,
+        "max_ms": 1252.706
+      },
+      "warm": {
+        "passed": 12,
+        "not_run": 3
+      },
+      "instruction_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-groq-120b-diagnostic.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 5,
+        "failed": 1,
+        "max_ms": 2003.621
+      },
+      "warm": {
+        "passed": 5,
+        "not_run": 1
+      },
+      "instruction_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/fallback-live.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 0,
+        "failed": 1,
+        "max_ms": 5598.783
+      },
+      "warm": {
+        "passed": 0,
+        "not_run": 1
+      },
+      "instruction_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-v2-gemini.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 9,
+        "failed": 6
+      },
+      "instruction_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-v2-groq.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 12,
+        "failed": 3
+      },
+      "instruction_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/provider-final-groq.json",
+      "status": "INCOMPLETE",
+      "cold": {
+        "passed": 13,
+        "failed": 2
+      },
+      "instruction_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    },
+    {
+      "path": "evidence/fallback-live-final.json",
+      "status": "PASS",
+      "cold": {
+        "passed": 1,
+        "failed": 0
+      },
+      "instruction_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c"
+    }
+  ],
+  "release_risks": [
+    "V2Gemini15case9PASS/6FAIL at2800ms; selected2500ms not full-corpus revalidated",
+    "V2Groq120B/2500ms full15case13PASS/2timeouts; no observed semantics mismatch among successful cases",
+    "ObservedGroq8000TPM limits distinct concurrent cold compilations",
+    "Final real fallback queued probe PASS6120.897ms; injected primary only, real Groq network",
+    "First hostedNight0 6/7; fresh retry7/7; all first failures retained",
+    "Hosted full645request load FAIL20checks from10ruleupdate422s; deterministic baseline555/555PASS; no external8stimeouts"
+  ],
+  "updated_at": "2026-12-10T14:37:05.464363+00:00",
+  "settings_ms": {
+    "gemini": 2500,
+    "groq": 2500,
+    "compiler_total": 5200,
+    "request_deadline": 7300,
+    "commit_reserve": 800
+  }
+}

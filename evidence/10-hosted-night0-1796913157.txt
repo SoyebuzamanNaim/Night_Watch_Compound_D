@@ -1,0 +1,2 @@
+{"passed": 6, "deliveries": 7, "failed": 1, "max_elapsed_ms": 4736.794, "p50_elapsed_ms": 289.002, "note": "Latency covers this fixture, not the full required burst/concurrent-session workload.", "report": "evidence/night0-render.json"}
+Explanation meaning requires human review; this is not a hidden-test or uptime guarantee.

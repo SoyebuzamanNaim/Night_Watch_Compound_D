@@ -1,0 +1,1 @@
+{"status": "PASS", "checks": ["open session survives process replacement", "duplicate exact stored HTTP body bytes and status", "continuation debit preserves prior balance", "400 does not consume seq", "409 payload mismatch does not mutate accepted event", "missingseq4 gap skip then late409"], "max_ms": 1635.081}

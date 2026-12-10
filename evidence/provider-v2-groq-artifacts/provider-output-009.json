@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\n  \"rules\": [\n    {\n      \"id\": \"literal-4\",\n      \"root\": 1,\n      \"stop\": false,\n      \"then\": {\n        \"decision\": \"HOLD\",\n        \"reason\": \"DORMANT_REACTIVATION\",\n        \"freeze\": false\n      },\n      \"nodes\": [\n        {\n          \"node_id\": 1,\n          \"kind\": \"all\",\n          \"children\": []\n        }\n      ]\n    }\n  ]\n}"
+}

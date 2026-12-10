@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-10T12:59:22.595179+00:00",
+  "generated_at_utc": "2026-12-10T14:38:14.036837+00:00",
   "scope": "Prompt pack, reference-vector validation and replay client only; NOT application or deployment testing",
-  "python_version": "3.12.16",
+  "python_version": "3.12.13",
   "checks": [
     {
       "check": "Required deliverables present and nonempty",
@@ -129,7 +129,7 @@
       "status": "PASS",
       "details": {
         "command": [
-          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "/home/naiminator/Codebase/Night_Watch_Compound_D/night-watch/.venv/bin/python",
           "-m",
           "unittest",
           "discover",

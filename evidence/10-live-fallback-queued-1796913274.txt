@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/naiminator/Codebase/Night_Watch_Compound_D/night-watch/scripts/provider_smoke.py", line 19, in <module>
+    from app.compiler import COMPILER_VERSION, INSTRUCTIONS, INSTRUCTIONS_HASH, SCHEMA_HASH, Compiler
+ModuleNotFoundError: No module named 'app'

@@ -1,0 +1,1 @@
+{"passed": true, "pack_checks": 17, "failed_pack_checks": 0, "prompt_files": 13, "features": 49, "builtins": 8, "leaf_vectors": 66, "condition_vectors": 8, "replay_tool_tests": 30, "report": "/home/naiminator/Codebase/Night_Watch_Compound_D/night-watch/contest_pack/evidence/PACK_VALIDATION.json"}

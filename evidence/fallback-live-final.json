@@ -1,0 +1,138 @@
+{
+  "started": "2026-12-10T14:34:49.079997+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "4c3f04d8ea40a66cf4f3dd129ff0c7a70aacf888",
+  "compiler_version": "night-watch-compiler-2",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+  "implementation_hashes": {
+    "app/compiler/__init__.py": "d809acbd8166b105ba2c0a93566bccd30b7b63cb29f272731fcbf47af132ad1c",
+    "app/compiler/providers.py": "36cd00b5720043fea193930158fef73f0e7abd43f69ed7b1a57093f583e4d441",
+    "app/compiler/validation.py": "59250108e0de2f72acf1c434404681c8005cd0cd0779db9afb2cec022423e775",
+    "app/compiler/schema.py": "381266e6cb9cdb01d0b219423498e611649c39d4c9669f6a8bc1cff542f875ab",
+    "scripts/provider_smoke.py": "4710b3d9ae7acaa10a73e851867c11f626cc8412b1757db9ec3ae70746cba9f9"
+  },
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "night0-start",
+      "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+      "rule_count": 1,
+      "cache": "cold-L1-no-database",
+      "started": "2026-12-10T14:34:49.116922+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "6b3d101ad002cd1b3ee26a73c6b6adc45a39a0e9d4e370cfb906e00380297e4c",
+        "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/fallback-live-final-artifacts/night0-start-cold.json",
+      "compiler_elapsed_ms": 4619.245,
+      "elapsed_ms": 6120.897,
+      "simulated_queue_ms": 1500,
+      "application_deadline_ms": 7300,
+      "diagnostics": [
+        {
+          "provider": "gemini",
+          "model": "gemini-3.5-flash-lite",
+          "status": "FAIL",
+          "error": "TimeoutError",
+          "validation_error": null,
+          "http_status": null,
+          "elapsed_ms": 2502.848
+        },
+        {
+          "provider": "groq",
+          "model": "openai/gpt-oss-120b",
+          "status": "PASS",
+          "elapsed_ms": 2115.552
+        }
+      ],
+      "finished": "2026-12-10T14:34:55.237835+00:00"
+    },
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "case": "night0-start",
+      "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+      "rule_count": 1,
+      "cache": "warm-L1-no-database",
+      "started": "2026-12-10T14:34:55.238076+00:00",
+      "application_http_test": false,
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "provenance": {
+        "key": "6b3d101ad002cd1b3ee26a73c6b6adc45a39a0e9d4e370cfb906e00380297e4c",
+        "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+        "compiler_version": "night-watch-compiler-2",
+        "instructions_hash": "7641057bde91222e18aad6c41f2ee85d7b0131f74fd34352bcda163ee6b6e075",
+        "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+        "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+        "provider": "groq",
+        "model": "openai/gpt-oss-120b",
+        "gemini_api_revision": "2026-05-20"
+      },
+      "artifact": "evidence/fallback-live-final-artifacts/night0-start-warm.json",
+      "compiler_elapsed_ms": 0.733,
+      "elapsed_ms": 1502.16,
+      "simulated_queue_ms": 1500,
+      "application_deadline_ms": 7300,
+      "diagnostics": [],
+      "finished": "2026-12-10T14:34:56.740247+00:00"
+    }
+  ],
+  "settings_ms": {
+    "gemini": 2500,
+    "groq": 2500,
+    "compiler_total": 5200,
+    "commit_reserve": 800
+  },
+  "gemini_thinking_level": null,
+  "diagnostic_selected_cases": "night0-start",
+  "benchmark_intercase_delay_ms": 0,
+  "fault_injection": {
+    "primary": "timeout",
+    "real_groq_network": true,
+    "production_credentials_modified": false
+  },
+  "http_observations": [
+    {
+      "provider": "groq",
+      "http_status": 200,
+      "timestamp": "2026-12-10T14:34:55.234277+00:00",
+      "injected": false,
+      "rate_limits": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "958",
+        "x-ratelimit-remaining-tokens": "3785",
+        "x-ratelimit-reset-requests": "1h0m28.8s",
+        "x-ratelimit-reset-tokens": "31.612s"
+      },
+      "model_output_artifact": "evidence/fallback-live-final-artifacts/provider-output-000.json",
+      "usage": {
+        "prompt_tokens": 3519,
+        "completion_tokens": 725,
+        "total_tokens": 4244
+      }
+    }
+  ],
+  "status": "PASS",
+  "finished": "2026-12-10T14:34:56.740818+00:00"
+}
