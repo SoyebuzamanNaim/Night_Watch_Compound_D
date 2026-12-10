@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\"rules\":[{\"id\":\"depth-3\",\"root\":4,\"nodes\":[{\"kind\":\"leaf\",\"node_id\":1,\"fact\":\"event.amount\",\"op\":\"gte\",\"value_json\":\"7\"},{\"kind\":\"leaf\",\"node_id\":2,\"fact\":\"event.amount\",\"op\":\"lt\",\"value_json\":\"10\"},{\"kind\":\"all\",\"node_id\":3,\"children\":[1,2]},{\"kind\":\"not\",\"node_id\":4,\"child\":3}],\"then\":{\"decision\":\"HOLD\",\"freeze\":false,\"reason\":\"ACCOUNT_TAKEOVER\"},\"stop\":false}]}"
+}

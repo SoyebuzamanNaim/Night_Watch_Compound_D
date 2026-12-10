@@ -1,0 +1,58 @@
+{
+  "started": "2026-12-10T13:26:20.665975+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "9638a8f911db843949c99b3188729866104b7a05",
+  "compiler_version": "night-watch-compiler-1",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "case": "simple-large-integer",
+      "rule_count": 1,
+      "cache": "cold-direct-no-cache",
+      "provider_attempts": 1,
+      "automatic_fallback": false,
+      "started": "2026-12-10T13:26:20.701169+00:00",
+      "input_characters": 15010,
+      "input_tokens": null,
+      "output_tokens": null,
+      "schema_accepted": true,
+      "transport_artifact": "evidence/provider-extended-triage/simple-large-integer-transport.json",
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "node_count": 1,
+      "artifact": "evidence/provider-extended-triage/simple-large-integer.json",
+      "elapsed_ms": 2127.147,
+      "finished": "2026-12-10T13:26:22.828355+00:00"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "case": "extended-five-rule-golden",
+      "rule_count": 5,
+      "cache": "cold-direct-no-cache",
+      "provider_attempts": 1,
+      "automatic_fallback": false,
+      "started": "2026-12-10T13:26:22.828373+00:00",
+      "input_characters": 16001,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "FAIL",
+      "error": "http_error",
+      "http_status": 503,
+      "elapsed_ms": 2036.003,
+      "finished": "2026-12-10T13:26:24.864410+00:00"
+    }
+  ],
+  "finished": "2026-12-10T13:26:24.864616+00:00",
+  "status": "INCOMPLETE"
+}

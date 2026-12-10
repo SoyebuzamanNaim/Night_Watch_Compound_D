@@ -1,0 +1,47 @@
+{
+  "started": "2026-12-10T13:36:14.413609+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "2dce6b92d02817cf0b6c3b4b9c05d197bfbe6539",
+  "compiler_version": "night-watch-compiler-1",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "case": "simple-large-integer",
+      "rule_count": 1,
+      "cache": "cold-direct-no-cache",
+      "provider_attempts": 1,
+      "automatic_fallback": false,
+      "started": "2026-12-10T13:36:14.448412+00:00",
+      "input_characters": 15010,
+      "input_tokens": null,
+      "output_tokens": null,
+      "schema_accepted": true,
+      "transport_artifact": "evidence/provider-groq-schema-artifacts/simple-large-integer-transport.json",
+      "status": "PASS",
+      "ast_golden_pass": true,
+      "node_count": 1,
+      "artifact": "evidence/provider-groq-schema-artifacts/simple-large-integer.json",
+      "elapsed_ms": 908.847,
+      "finished": "2026-12-10T13:36:15.357313+00:00"
+    }
+  ],
+  "settings_ms": {
+    "gemini": 2800,
+    "groq": 2000,
+    "compiler_total": 5200,
+    "commit_reserve": 800
+  },
+  "diagnostic_selected_cases": null,
+  "finished": "2026-12-10T13:36:15.357522+00:00",
+  "status": "PASS"
+}

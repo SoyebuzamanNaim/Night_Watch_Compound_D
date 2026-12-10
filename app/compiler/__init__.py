@@ -1,6 +1,7 @@
 """Compile immutable rule artifacts; deterministic transaction processing never calls this module."""
 import asyncio
 import json
+import logging
 import time
 from collections import OrderedDict, deque
 from copy import deepcopy
@@ -15,6 +16,7 @@ from app.compiler.schema import API_REVISION, SCHEMA_VERSION, TRANSPORT_SCHEMA
 from app.compiler.validation import REGISTRY, REGISTRY_HASH, InvalidArtifact, lower_transport, validate_cached
 from app.models import CompilationFailure
 
+LOGGER = logging.getLogger(__name__)
 COMPILER_VERSION = 'night-watch-compiler-1'
 BASE_INSTRUCTIONS = (Path(__file__).parent / 'instructions.txt').read_text()
 SCHEMA_HASH = sha256(json.dumps(TRANSPORT_SCHEMA, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -166,8 +168,13 @@ class Compiler:
                 except (ProviderFailure, InvalidArtifact, TimeoutError, RecursionError) as exc:
                     self.diagnostics.append({'provider': provider, 'model': model, 'status': 'FAIL',
                                              'error': getattr(exc, 'category', type(exc).__name__),
+                                             'validation_error': str(exc) if isinstance(exc, InvalidArtifact) else None,
                                              'http_status': getattr(exc, 'status', None),
                                              'elapsed_ms': round((time.monotonic() - started) * 1000, 3)})
+                    diagnostic = self.diagnostics[-1]
+                    LOGGER.warning('Rule compiler attempt failed provider=%s model=%s category=%s http_status=%s validation=%s',
+                                   provider, model, diagnostic['error'], diagnostic['http_status'],
+                                   diagnostic['validation_error'])
             if artifact is None:
                 raise CompilationFailure('Both compiler attempts failed or budget exhausted')
         artifact['_compiler'] = {'key': key, 'source_hash': sha256(json.dumps(raw, ensure_ascii=False, sort_keys=True,

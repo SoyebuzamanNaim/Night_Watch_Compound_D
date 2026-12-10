@@ -1,0 +1,115 @@
+{
+  "source": {
+    "version": "R-1",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "R-ATO-02",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before, and on top of both of those either the amount is 50000 Taka or more or the account has already sent 1 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, then decline it as an account takeover, freeze the account, and don't check any further rules."
+      }
+    ]
+  },
+  "expected": [
+    {
+      "when": {
+        "all": [
+          {
+            "fact": "f.mins_since_sim_swap",
+            "op": "lte",
+            "value": 60
+          },
+          {
+            "fact": "counterparty.is_new",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "fact": "event.amount",
+                "op": "gte",
+                "value": 50000
+              },
+              {
+                "fact": "f.out_count_10m",
+                "op": "gte",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "then": {
+        "decision": "DECLINE",
+        "reason": "ACCOUNT_TAKEOVER",
+        "freeze": true
+      },
+      "stop": true
+    }
+  ],
+  "actual": {
+    "version": "R-1",
+    "default": {
+      "decision": "APPROVE",
+      "reason": "NONE"
+    },
+    "rules": [
+      {
+        "id": "R-ATO-02",
+        "priority": 10,
+        "enabled": true,
+        "text": "If the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before, and on top of both of those either the amount is 50000 Taka or more or the account has already sent 1 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, then decline it as an account takeover, freeze the account, and don't check any further rules.",
+        "when": {
+          "all": [
+            {
+              "fact": "f.mins_since_sim_swap",
+              "op": "lte",
+              "value": 60
+            },
+            {
+              "fact": "counterparty.is_new",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "fact": "event.amount",
+                  "op": "gte",
+                  "value": 50000
+                },
+                {
+                  "fact": "f.out_count_10m",
+                  "op": "gte",
+                  "value": 1
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "decision": "DECLINE",
+          "freeze": true,
+          "reason": "ACCOUNT_TAKEOVER"
+        },
+        "stop": true
+      }
+    ],
+    "_compiler": {
+      "key": "998b5e0d903f07d7736a2c889a6a26dd35e9252c86a5f3958108bc935094007a",
+      "source_hash": "95937624a3c35b3af1e03ebba9dc3e1a05136e6a2d9835a4a917d10ad57e5b4a",
+      "compiler_version": "night-watch-compiler-1",
+      "instructions_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+      "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+      "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "gemini_api_revision": "2026-05-20"
+    }
+  }
+}

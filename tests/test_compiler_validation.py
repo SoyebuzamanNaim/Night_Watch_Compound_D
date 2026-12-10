@@ -6,6 +6,7 @@ import pytest
 
 from app.compiler.schema import MISSING_FACT, TRANSPORT_SCHEMA
 from app.compiler.validation import InvalidArtifact, lower_transport, strict_json
+from scripts.provider_smoke import extended_corpus
 
 
 def raw_rule(text='If the amount is at least 7, hold it as an account takeover and keep checking the rest.', **kwargs):
@@ -196,3 +197,12 @@ def test_compact_registry_retains_every_semantic_row_column_and_event_path():
         for key in FEATURE_COLUMNS:
             expected = [original[key]['current'], original[key]['history']] if key == 'group_key' else original[key]
             assert restored[key] == expected
+
+
+@pytest.mark.parametrize('case', extended_corpus(), ids=lambda c: c['name'])
+def test_extended_independent_goldens_are_valid_exact_transport_fixtures(case):
+    expected = case['expected'][0]
+    t = transport(expected['when'], expected['then']['decision'], expected['then']['reason'],
+                  expected['then']['freeze'], expected['stop'], case['raw']['rules'][0]['id'])
+    actual = lower_transport(t, case['raw'])['rules'][0]
+    assert {k: actual[k] for k in ('when', 'then', 'stop')} == expected

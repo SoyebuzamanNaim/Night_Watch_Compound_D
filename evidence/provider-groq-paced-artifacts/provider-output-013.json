@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\"rules\":[{\"id\":\"literal-6\",\"nodes\":[{\"kind\":\"leaf\",\"fact\":\"__MISSING__\",\"op\":\"is_missing\",\"node_id\":1,\"value_json\":\"null\"}],\"root\":1,\"stop\":false,\"then\":{\"decision\":\"HOLD\",\"freeze\":false,\"reason\":\"SOCIAL_ENGINEERING_SCAM\"}}]}"
+}

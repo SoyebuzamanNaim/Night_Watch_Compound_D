@@ -304,3 +304,68 @@ async def test_malformed_gemini_envelope_triggers_groq_instead_of_infrastructure
         actual = await compiler.compile_ruleset(raw_rule(), time.monotonic() + 7.3)
     assert calls == ['gemini', 'groq']
     assert actual['_compiler']['provider'] == 'groq'
+
+
+async def test_failed_attempt_logs_only_safe_diagnostics(caplog):
+    async def handler(request):
+        if 'googleapis' in request.url.host:
+            return httpx.Response(429, text='sensitive-provider-response-test-primary')
+        return httpx.Response(200, json=response('groq'))
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        compiler = Compiler(settings(), Cache(), client)
+        await compiler.compile_ruleset(raw_rule(), time.monotonic() + 7.3)
+    assert 'provider=gemini' in caplog.text
+    assert 'http_status=429' in caplog.text
+    assert 'category=http_error' in caplog.text
+    assert 'sensitive-provider-response' not in caplog.text
+    assert 'test-primary' not in caplog.text and 'test-fallback' not in caplog.text
+
+
+async def test_probe_fault_transport_intercepts_only_primary_and_forwards_groq():
+    from scripts.provider_smoke import InjectedPrimaryTransport
+    forwarded = []
+    async def real_handler(request):
+        forwarded.append(request.url.host)
+        return httpx.Response(200, json={'result': 'synthetic'})
+    transport = InjectedPrimaryTransport('503')
+    await transport.real.aclose()
+    transport.real = httpx.MockTransport(real_handler)
+    async with httpx.AsyncClient(transport=transport) as client:
+        primary = await client.post('https://generativelanguage.googleapis.com/v1beta/interactions', json={})
+        fallback = await client.post('https://api.groq.com/openai/v1/chat/completions', json={})
+    assert primary.status_code == 503 and primary.extensions['nightwatch_injected'] is True
+    assert fallback.status_code == 200
+    assert forwarded == ['api.groq.com']
+
+
+async def test_probe_observer_records_only_safe_quota_usage_and_synthetic_content(tmp_path):
+    from scripts.provider_smoke import response_observer
+    report = {}
+    async def handler(_):
+        return httpx.Response(200, headers={'x-ratelimit-limit-tokens': '8000', 'x-secret': 'private',
+            'x-ratelimit-reset-tokens': 'key-should-not-be-logged'}, json={
+            'choices': [{'message': {'content': '{"rules":[]}'}}], 'secret_extra': 'private',
+            'usage': {'prompt_tokens': 4301, 'completion_tokens': 175, 'secret_extra': 'private'}})
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler),
+            event_hooks={'response': [response_observer(report, tmp_path)]}) as client:
+        await client.post('https://api.groq.com/openai/v1/chat/completions', headers={'Authorization': 'Bearer private'})
+    observed = report['http_observations'][0]
+    assert observed['usage'] == {'prompt_tokens': 4301, 'completion_tokens': 175}
+    assert observed['rate_limits'] == {'x-ratelimit-limit-tokens': '8000'}
+    assert 'private' not in repr(report)
+    assert 'private' not in (tmp_path / 'provider-output-000.json').read_text()
+
+
+async def test_probe_observer_whitelists_generation_error_code_without_saving_error_message(tmp_path):
+    from scripts.provider_smoke import response_observer
+    report = {}
+    async def handler(_):
+        return httpx.Response(400, json={'error': {'code': 'json_validate_failed',
+            'message': 'private credential details', 'failed_generation': '{"rules":['}})
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler),
+            event_hooks={'response': [response_observer(report, tmp_path)]}) as client:
+        await client.post('https://api.groq.com/openai/v1/chat/completions')
+    observed = report['http_observations'][0]
+    assert observed['error_code'] == 'json_validate_failed'
+    assert 'private' not in repr(report)
+    assert 'private' not in (tmp_path / 'provider-failed-generation-000.json').read_text()

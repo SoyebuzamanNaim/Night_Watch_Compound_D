@@ -17,6 +17,7 @@ class Pending:
     deadline: float
     accepted_at: datetime
     future: asyncio.Future
+    gap_wait_ms: float = 0
 
 
 @dataclass
@@ -143,11 +144,17 @@ class Dispatcher:
                         wait = None
                 if pending is None:
                     if wait > 0:
+                        gap_started = self.clock()
                         try:
                             await asyncio.wait_for(runtime.wake.wait(), timeout=wait)
                             continue
                         except TimeoutError:
                             pass
+                        finally:
+                            elapsed_gap_ms = (self.clock() - gap_started) * 1000
+                            for buffered in runtime.pending.values():
+                                age_ms = (datetime.now(timezone.utc) - buffered.accepted_at).total_seconds() * 1000
+                                buffered.gap_wait_ms += min(elapsed_gap_ms, max(0, age_ms))
                     async with runtime.lock:
                         expected_now = runtime.state['next_seq']
                         # Recheck durable accepts immediately before declaring a gap.
@@ -217,6 +224,9 @@ class Dispatcher:
                     if not pending.future.done():
                         pending.future.set_result(result)
                 self.metrics.append({'session_id': sid, 'seq': event['seq'], 'compiler_ms': compile_ms,
+                                     'queue_ms': max(0, (datetime.now(timezone.utc) - pending.accepted_at).total_seconds() * 1000 - (self.clock() - started) * 1000),
+                                     'gap_wait_ms': pending.gap_wait_ms,
+                                     'engine_ms': max(0, (before_commit - started) * 1000 - compile_ms),
                                      'commit_ms': (self.clock() - before_commit) * 1000,
                                      'engine_and_compile_ms': (before_commit - started) * 1000,
                                      'ingress_to_commit_ms': (datetime.now(timezone.utc) - pending.accepted_at).total_seconds() * 1000})

@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\"rules\":[{\"id\":\"literal-1\",\"root\":1,\"nodes\":[{\"node_id\":1,\"kind\":\"leaf\",\"fact\":\"event.memo\",\"op\":\"contains_any\",\"value_json\":\"[\\\"বোনাস\\\",\\\" Cash \\\",\\\"e\\\\u0301\\\",\\\"\\\"]\"},{\"kind\":\"any\",\"node_id\":2,\"children\":[]},{\"kind\":\"not\",\"node_id\":3,\"child\":2}],\"then\":{\"decision\":\"APPROVE\",\"freeze\":false,\"reason\":\"NONE\"},\"stop\":false}]}"
+}

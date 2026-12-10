@@ -3,6 +3,9 @@ import asyncio
 import json
 import ssl
 import sys
+import time
+from collections import deque
+from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
@@ -35,6 +38,18 @@ class PostgresRepository:
     def __init__(self, settings):
         self.settings = settings
         self.pool = None
+        self.pool_wait_ms = deque(maxlen=10000)
+
+    @asynccontextmanager
+    async def connection(self):
+        started = time.monotonic()
+        async with self.pool.acquire() as conn:
+            self.pool_wait_ms.append((time.monotonic() - started) * 1000)
+            yield conn
+
+    async def _query(self, method, query, *args):
+        async with self.connection() as conn:
+            return await getattr(conn, method)(query, *args)
 
     async def start(self):
         if self.pool is not None:
@@ -43,7 +58,7 @@ class PostgresRepository:
         self.pool = await asyncpg.create_pool(**options, min_size=self.settings.db_pool_min_size,
                                              max_size=self.settings.db_pool_max_size,
                                              command_timeout=2, init=_init_connection)
-        version = await self.pool.fetchval('SELECT max(version) FROM night_watch.schema_version')
+        version = await self._query('fetchval', 'SELECT max(version) FROM night_watch.schema_version')
         if version != 1:
             await self.close()
             raise RuntimeError('Apply reviewed migrations before startup')
@@ -54,23 +69,23 @@ class PostgresRepository:
             self.pool = None
 
     async def load_session(self, sid):
-        return await self.pool.fetchval('SELECT state FROM night_watch.sessions WHERE session_id=$1', sid)
+        return await self._query('fetchval', 'SELECT state FROM night_watch.sessions WHERE session_id=$1', sid)
 
     async def get_event(self, sid, seq):
-        row = await self.pool.fetchrow('SELECT * FROM night_watch.events WHERE session_id=$1 AND seq=$2', sid, seq)
+        row = await self._query('fetchrow', 'SELECT * FROM night_watch.events WHERE session_id=$1 AND seq=$2', sid, seq)
         return dict(row) if row else None
 
     async def pending(self):
-        rows = await self.pool.fetch('SELECT * FROM night_watch.events WHERE status IS NULL ORDER BY session_id,seq')
+        rows = await self._query('fetch', 'SELECT * FROM night_watch.events WHERE status IS NULL ORDER BY session_id,seq')
         return [dict(r) for r in rows]
 
     async def pending_for(self, sid):
-        rows = await self.pool.fetch('SELECT * FROM night_watch.events WHERE session_id=$1 AND status IS NULL ORDER BY seq', sid)
+        rows = await self._query('fetch', 'SELECT * FROM night_watch.events WHERE session_id=$1 AND status IS NULL ORDER BY seq', sid)
         return [dict(row) for row in rows]
 
     async def accept(self, event, deadline):
         payload = canonical(event)
-        async with self.pool.acquire() as conn:
+        async with self.connection() as conn:
             async with conn.transaction():
                 # Short transaction only: never await a provider or missing sequence here.
                 row = await conn.fetchrow('''INSERT INTO night_watch.events(session_id,seq,payload,event,deadline)
@@ -85,7 +100,7 @@ class PostgresRepository:
 
     async def commit(self, event, transition, expected_next):
         sid, seq = event['session_id'], event['seq']
-        async with self.pool.acquire() as conn:
+        async with self.connection() as conn:
             async with conn.transaction():
                 record = await conn.fetchrow('SELECT status,body FROM night_watch.events WHERE session_id=$1 AND seq=$2 FOR UPDATE', sid, seq)
                 if record['status'] is not None:
@@ -103,7 +118,7 @@ class PostgresRepository:
         return ResponseRecord(transition.status, transition.body)
 
     async def skip(self, sid, start, end):
-        async with self.pool.acquire() as conn:
+        async with self.connection() as conn:
             async with conn.transaction():
                 state = await conn.fetchval('SELECT state FROM night_watch.sessions WHERE session_id=$1 FOR UPDATE', sid)
                 if state['next_seq'] != start:
@@ -115,7 +130,7 @@ class PostgresRepository:
                 return state
 
     async def set_gap(self, sid, expected, since):
-        async with self.pool.acquire() as conn:
+        async with self.connection() as conn:
             async with conn.transaction():
                 state = await conn.fetchval('SELECT state FROM night_watch.sessions WHERE session_id=$1 FOR UPDATE', sid)
                 if state['next_seq'] != expected:
@@ -125,11 +140,11 @@ class PostgresRepository:
                 return state
 
     async def cache_get(self, key):
-        return await self.pool.fetchval('SELECT artifact FROM night_watch.compiled_cache WHERE key=$1', key)
+        return await self._query('fetchval', 'SELECT artifact FROM night_watch.compiled_cache WHERE key=$1', key)
 
     async def cache_put(self, key, artifact):
         # First valid interpretation wins; concurrent callers reuse it.
-        return await self.pool.fetchval('''INSERT INTO night_watch.compiled_cache(key,artifact) VALUES($1,$2)
+        return await self._query('fetchval', '''INSERT INTO night_watch.compiled_cache(key,artifact) VALUES($1,$2)
             ON CONFLICT(key) DO UPDATE SET key=EXCLUDED.key RETURNING artifact''', key, artifact)
 
 

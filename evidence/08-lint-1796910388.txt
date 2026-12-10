@@ -1,0 +1,24 @@
+I001 [*] Import block is un-sorted or un-formatted
+ --> scripts/run_local.py:2:1
+  |
+1 |   """Load only explicit local secret files and run the real production compiler locally."""
+2 | / import os
+3 | | from pathlib import Path
+4 | | import shlex
+5 | | import sys
+  | |__________^
+6 |
+7 |   for filename in ('.env.secrets', '.env.local'):
+  |
+help: Organize imports
+  |
+2 | import os
+  - from pathlib import Path
+3 | import shlex
+4 | import sys
+5 + from pathlib import Path
+6 |
+  |
+
+Found 1 error.
+[*] 1 fixable with `--fix`.

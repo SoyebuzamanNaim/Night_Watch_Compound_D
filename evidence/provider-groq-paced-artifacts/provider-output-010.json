@@ -1,0 +1,4 @@
+{
+  "provider": "groq",
+  "synthetic_rule_output": "{\"rules\":[{\"id\":\"literal-3\",\"root\":1,\"nodes\":[{\"kind\":\"leaf\",\"node_id\":1,\"fact\":\"counterparty.is_new\",\"op\":\"eq\",\"value_json\":\"1\"}],\"then\":{\"decision\":\"DECLINE\",\"freeze\":false,\"reason\":\"CARD_TESTING\"},\"stop\":false}]}"
+}
