@@ -1,0 +1,57 @@
+{
+  "started": "2026-12-10T13:25:01.033551+00:00",
+  "environment": "live-provider-from-development-host",
+  "commit": "7e73dd19feb665177cbdec6a9abb18882e2e184e",
+  "compiler_version": "night-watch-compiler-1",
+  "schema_hash": "2298187c34c9500b34499efaf55e26dc3504b471303de8f3c716c45e1f67352c",
+  "registry_hash": "af5db57e8cc0d78c8d6aa4b51f6faf57f4be9250ecb444a54e86d4821e7645e4",
+  "instructions_hash": "c97d2ec67bbf9c1c56af00e9b365c016987af423a3c70e005002733530ae71cd",
+  "api_revision": {
+    "gemini": "2026-05-20",
+    "groq": "openai/v1"
+  },
+  "mocked": false,
+  "hosted_render_test": false,
+  "attempts": [
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "case": "simple-large-integer",
+      "rule_count": 1,
+      "cache": "cold-direct-no-cache",
+      "provider_attempts": 1,
+      "automatic_fallback": false,
+      "started": "2026-12-10T13:25:01.065771+00:00",
+      "input_characters": 15010,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "PASS",
+      "schema_accepted": true,
+      "ast_golden_pass": true,
+      "node_count": 1,
+      "elapsed_ms": 1675.351,
+      "finished": "2026-12-10T13:25:02.741158+00:00"
+    },
+    {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "case": "extended-five-rule-golden",
+      "rule_count": 5,
+      "cache": "cold-direct-no-cache",
+      "provider_attempts": 1,
+      "automatic_fallback": false,
+      "started": "2026-12-10T13:25:02.741175+00:00",
+      "input_characters": 16001,
+      "input_tokens": null,
+      "output_tokens": null,
+      "status": "FAIL",
+      "error": "InvalidArtifact",
+      "http_status": null,
+      "schema_accepted": false,
+      "elapsed_ms": 2270.022,
+      "finished": "2026-12-10T13:25:05.011235+00:00"
+    }
+  ],
+  "finished": "2026-12-10T13:25:05.011451+00:00",
+  "status": "INCOMPLETE"
+}

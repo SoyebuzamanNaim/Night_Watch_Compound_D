@@ -1,0 +1,26 @@
+{
+  "version": "smoke-v1",
+  "default": {
+    "decision": "APPROVE",
+    "reason": "NONE"
+  },
+  "rules": [
+    {
+      "id": "smoke-rule",
+      "priority": 7,
+      "enabled": true,
+      "text": "If the amount is at least 9007199254740993 Taka, hold it as an account takeover, and keep checking the rest.",
+      "when": {
+        "fact": "event.amount",
+        "op": "gte",
+        "value": 9007199254740993
+      },
+      "then": {
+        "decision": "HOLD",
+        "reason": "ACCOUNT_TAKEOVER",
+        "freeze": false
+      },
+      "stop": false
+    }
+  ]
+}
