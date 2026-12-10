@@ -12,3 +12,7 @@ Prompt01 correction: initial URI quoting failure repaired, both migration runs n
 Prompt03 local gate PASS: 101 feature/builtin/boundary/facts tests. All 49 features and eight builtins implemented from unchanged registry; unknown concepts missing. Tests include documented A3 behavior.
 
 Prompt04 local gate PASS: 113 tests, including original 66 leaf and eight condition vectors, deterministic ledger/holds/verdicts/capacity/freeze/update failures. A1 severity/reason combination remains explicitly provisional. No provider runtime money calls.
+
+Prompt05 local compiler/mock gate PASS: see05-compiler report. Real Gemini candidate gemini-3.5-flash-lite accepted strictschema and passed largeinteger/start/update goldens under2800ms in evidence/provider-gemini-night0-live.json. Initial fullcatalog timeout retained separately; compactprompt preserves complete semanticregistry. Groq live missingcredential; automatic fallback verified with mockedtransports, not a liveGroqcall. Compiler runtime diagnostics expose only safe classes/status/timings.
+
+Prompt06 local gate PASS:13real-Postgres ordering/recovery tests including original1500ms timer, concurrentduplicates, failed/uncertaincommit, acceptedpendingrestart, identical422replay, missingearlieradmission, isolation, and expirywithoutlatefinancialeffect. docs/dispatcher.md documents A2 and explicit503expiredinfrastructure outcome. Publichostlatency remainsunrun.

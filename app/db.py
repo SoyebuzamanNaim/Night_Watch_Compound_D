@@ -1,10 +1,10 @@
 """PostgreSQL snapshot+journal repository. All financial state and replies commit together."""
 import asyncio
 import json
-from pathlib import Path
 import ssl
 import sys
-from urllib.parse import urlsplit, parse_qs, urlencode, urlunsplit
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlsplit, urlunsplit
 
 import asyncpg
 
@@ -37,6 +37,8 @@ class PostgresRepository:
         self.pool = None
 
     async def start(self):
+        if self.pool is not None:
+            return
         options = connection_options(self.settings.database_url, self.settings.app_env == 'production')
         self.pool = await asyncpg.create_pool(**options, min_size=self.settings.db_pool_min_size,
                                              max_size=self.settings.db_pool_max_size,
@@ -103,8 +105,19 @@ class PostgresRepository:
                 if state['next_seq'] != start:
                     raise RuntimeError('Concurrent skip advancement')
                 state['skipped'].append([start, end])
+                state.pop('gap', None)
                 state['next_seq'] = end + 1
                 await conn.execute('UPDATE night_watch.sessions SET state=$2,next_seq=$3 WHERE session_id=$1', sid, state, end + 1)
+                return state
+
+    async def set_gap(self, sid, expected, since):
+        async with self.pool.acquire() as conn:
+            async with conn.transaction():
+                state = await conn.fetchval('SELECT state FROM night_watch.sessions WHERE session_id=$1 FOR UPDATE', sid)
+                if state['next_seq'] != expected:
+                    raise RuntimeError('Gap cursor changed')
+                state['gap'] = {'expected': expected, 'since': since}
+                await conn.execute('UPDATE night_watch.sessions SET state=$2 WHERE session_id=$1', sid, state)
                 return state
 
     async def cache_get(self, key):
