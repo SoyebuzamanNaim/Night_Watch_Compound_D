@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.compiler.schema import MISSING_FACT, TRANSPORT_SCHEMA
-from app.compiler.validation import InvalidArtifact, lower_transport, strict_json
+from app.compiler.validation import InvalidArtifact, exact_json, lower_transport, strict_json
 from scripts.provider_smoke import extended_corpus
 
 
@@ -195,8 +195,21 @@ def test_compact_registry_retains_every_semantic_row_column_and_event_path():
     for row, original in zip(COMPACT_REGISTRY['features'], REGISTRY['features']):
         restored = dict(zip(FEATURE_COLUMNS, row))
         for key in FEATURE_COLUMNS:
-            expected = [original[key]['current'], original[key]['history']] if key == 'group_key' else original[key]
-            assert restored[key] == expected
+            if key == 'group_key':
+                expected = [original[key]['current'], original[key]['history']]
+                value = COMPACT_REGISTRY['group_keys'][restored[key]]
+            elif key == 'history_event_types':
+                expected = original[key]
+                value = COMPACT_REGISTRY['event_type_sets'][restored[key]]
+            else:
+                expected = original[key]
+                value = restored[key]
+            assert exact_json(value, expected)
+    for row, original in zip(COMPACT_REGISTRY['builtins'], REGISTRY['builtins']):
+        assert row[0] == original['keyword']
+        assert row[1] == original['value_type']
+        assert COMPACT_REGISTRY['event_type_sets'][row[2]] == original['applies_to_event_types']
+        assert row[3] == original['expression']
 
 
 @pytest.mark.parametrize('case', extended_corpus(), ids=lambda c: c['name'])
@@ -206,3 +219,25 @@ def test_extended_independent_goldens_are_valid_exact_transport_fixtures(case):
                   expected['then']['freeze'], expected['stop'], case['raw']['rules'][0]['id'])
     actual = lower_transport(t, case['raw'])['rules'][0]
     assert {k: actual[k] for k in ('when', 'then', 'stop')} == expected
+
+
+@pytest.mark.parametrize('text,expected', [
+    ('{"node_id":3,"node_id":3}', {'node_id': 3}),
+    ('{"x":{"a":[true,1]},"x":{"a":[true,1]}}', {'x': {'a': [True, 1]}}),
+])
+def test_identical_repeated_json_members_have_one_exact_meaning(text, expected):
+    assert strict_json(text) == expected
+
+
+@pytest.mark.parametrize('text', ['{"node_id":3,"node_id":4}', '{"x":true,"x":1}',
+                                 '{"x":1,"x":1.0}', '{"x":[1,true],"x":[true,1]}'])
+def test_conflicting_duplicate_json_members_still_rejected_with_strict_types(text):
+    with pytest.raises(InvalidArtifact, match='Conflicting duplicate'):
+        strict_json(text)
+
+
+def test_groq_repeated_node_id_members_lower_without_confusing_duplicate_nodes():
+    raw = raw_rule()
+    text = '{"rules":[{"id":"R","root":0,"nodes":[{"node_id":0,"kind":"leaf","fact":"event.amount","op":"gte","value_json":"7","node_id":0}],"then":{"decision":"HOLD","reason":"ACCOUNT_TAKEOVER","freeze":false},"stop":false}]}'
+    actual = lower_transport(strict_json(text), raw)
+    assert actual['rules'][0]['when'] == {'fact': 'event.amount', 'op': 'gte', 'value': 7}

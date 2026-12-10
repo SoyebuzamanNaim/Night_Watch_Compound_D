@@ -52,7 +52,7 @@ Application tests, pack-tool self-tests, mocked failover, real provider probes a
 - Cache keys include exact ruleset content, schema, complete keyword registry, compiler instructions and provider/model settings.
 - Unspecified aggregation/gap/extra-field policies are provisional: [assumptions](docs/assumptions.md).
 
-The initial configured candidates are `gemini-3.5-flash-lite` and Groq `openai/gpt-oss-20b`. Actual probes, failures and any measured candidate changes are documented in [compiler evidence](docs/compiler.md). No model is changed after the release freeze.
+The initial configured candidates are `gemini-3.5-flash-lite` and Groq `openai/gpt-oss-120b`. Actual probes, failures and any measured candidate changes are documented in [compiler evidence](docs/compiler.md). No model is changed after the release freeze.
 
 ## Deployment and freeze
 

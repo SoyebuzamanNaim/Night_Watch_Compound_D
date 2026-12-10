@@ -116,7 +116,7 @@ async def test_missing_credentials_fail_explicitly_without_network():
     async def handler(_):
         pytest.fail('Missing keys must not send an HTTP request')
     async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
-        compiler = Compiler(Settings(), Cache(), client)
+        compiler = Compiler(Settings(gemini_api_key='', groq_api_key=''), Cache(), client)
         with pytest.raises(CompilationFailure):
             await compiler.compile_ruleset(raw_rule(), time.monotonic() + 7.3)
     assert [x['error'] for x in compiler.diagnostics] == ['missing_credential', 'missing_credential']
@@ -240,7 +240,7 @@ async def test_fake_clock_gap_wait_and_fallback_share_ingress_deadline(monkeypat
         return transport()
     monkeypatch.setattr(module, 'request_provider', fake_request)
     async with httpx.AsyncClient() as client:
-        compiler = Compiler(settings(), Cache(), client)
+        compiler = Compiler(settings(gemini_timeout_ms=2800, groq_timeout_ms=2000), Cache(), client)
         actual = await compiler.compile_ruleset(raw_rule(), 107.3)
     assert actual['_compiler']['provider'] == 'groq'
     assert caps[0] == ('gemini', 2.8)
@@ -369,3 +369,44 @@ async def test_probe_observer_whitelists_generation_error_code_without_saving_er
     assert observed['error_code'] == 'json_validate_failed'
     assert 'private' not in repr(report)
     assert 'private' not in (tmp_path / 'provider-failed-generation-000.json').read_text()
+
+
+async def test_fake_clock_candidate_equal_caps_reserve_commit_after_realistic_gap(monkeypatch):
+    from types import SimpleNamespace
+
+    import app.compiler as module
+    now = [101.5]  # ingress at100.0;1500ms ordering gap already elapsed
+    monkeypatch.setattr(module, 'time', SimpleNamespace(monotonic=lambda: now[0]))
+    calls = []
+    async def fake_request(provider, settings, client, instructions, raw, timeout):
+        calls.append((provider, timeout))
+        if provider == 'gemini':
+            now[0] += 2.5
+            raise ProviderFailure('timeout')
+        now[0] += 2.0
+        return transport()
+    monkeypatch.setattr(module, 'request_provider', fake_request)
+    async with httpx.AsyncClient() as client:
+        compiler = Compiler(settings(gemini_timeout_ms=2500, groq_timeout_ms=2500), Cache(), client)
+        actual = await compiler.compile_ruleset(raw_rule(), 107.3)
+    assert actual['_compiler']['provider'] == 'groq'
+    assert calls == [('gemini', 2.5), ('groq', 2.5)]
+    assert 107.3 - now[0] >= .8
+
+
+async def test_explicit_supported_gemini_thinking_is_sent_and_part_of_cache_identity():
+    from scripts.provider_smoke import ThinkingProbeSettings
+    bodies = []
+    async def handler(request):
+        bodies.append(json.loads(request.content))
+        return httpx.Response(200, json=response('gemini'))
+    async with httpx.AsyncClient(transport=httpx.MockTransport(handler)) as client:
+        base = settings(gemini_model='gemini-3.8-flash')
+        low = ThinkingProbeSettings(base, 'low')
+        default = Compiler(base, None, client)
+        configured = Compiler(low, None, client)
+        assert default.cache_key(raw_rule()) != configured.cache_key(raw_rule())
+        await configured.compile_ruleset(raw_rule(), time.monotonic() + 7.3)
+        await default.compile_ruleset(raw_rule(), time.monotonic() + 7.3)
+    assert bodies[0]['generation_config'] == {'thinking_level': 'low'}
+    assert 'generation_config' not in bodies[1]

@@ -89,6 +89,16 @@ def extended_corpus():
             for name, text, condition, decision, reason in cases]
 
 
+class ThinkingProbeSettings:
+    """Explicit probe configuration without mutating the application's shared Settings."""
+    def __init__(self, settings, thinking_level):
+        self.base = settings
+        self.gemini_thinking_level = thinking_level
+
+    def __getattr__(self, name):
+        return getattr(self.base, name)
+
+
 def selected_cases(args):
     cases = corpus(args.fixture) + (extended_corpus() if args.extended else [])
     if args.only_cases:
@@ -102,14 +112,15 @@ def selected_cases(args):
 
 class InjectedPrimaryTransport(httpx.AsyncBaseTransport):
     """Probe-only injection; Groq requests still use the real network transport."""
-    def __init__(self, mode):
+    def __init__(self, mode, timeout_seconds=2.8):
         self.mode = mode
+        self.timeout_seconds = timeout_seconds
         self.real = httpx.AsyncHTTPTransport(retries=0)
 
     async def handle_async_request(self, request):
         if request.url.host == 'generativelanguage.googleapis.com':
             if self.mode == 'timeout':
-                await asyncio.sleep(2.8)
+                await asyncio.sleep(self.timeout_seconds + .05)
                 raise httpx.ReadTimeout('Injected primary timeout')
             return httpx.Response(503, json={'error': 'INJECTED_PRIMARY_UNAVAILABLE'},
                                   extensions={'nightwatch_injected': True})
@@ -178,7 +189,7 @@ def response_observer(report, artifact_dir=None):
 
 async def run_cached(args, settings, report):
     providers = ['gemini', 'groq'] if args.provider == 'all' else [args.provider]
-    async with httpx.AsyncClient(transport=InjectedPrimaryTransport(args.inject_primary) if args.inject_primary else httpx.AsyncHTTPTransport(retries=0), trust_env=False,
+    async with httpx.AsyncClient(transport=InjectedPrimaryTransport(args.inject_primary, settings.gemini_timeout_ms / 1000) if args.inject_primary else httpx.AsyncHTTPTransport(retries=0), trust_env=False,
                                  event_hooks={'response': [response_observer(report, args.artifact_dir)]}) as client:
         for provider in providers:
             key = settings.gemini_api_key if provider == 'gemini' else settings.groq_api_key
@@ -187,7 +198,8 @@ async def run_cached(args, settings, report):
                 report['attempts'].append({'provider': provider, 'model': model, 'status': 'NOT_RUN', 'reason': 'missing_credential'})
                 continue
             isolated = settings if args.inject_primary else (replace(settings, groq_api_key='') if provider == 'gemini' else replace(settings, gemini_api_key=''))
-            compiler = Compiler(isolated, None, client)
+            compiler_settings = ThinkingProbeSettings(isolated, args.gemini_thinking_level) if args.gemini_thinking_level else isolated
+            compiler = Compiler(compiler_settings, None, client)
             for case_index, case in enumerate(selected_cases(args)):
                 if args.intercase_delay_ms and case_index:
                     await asyncio.sleep(args.intercase_delay_ms / 1000)
@@ -276,6 +288,7 @@ async def run(args):
               'mocked': False, 'hosted_render_test': False, 'attempts': [],
               'settings_ms': {'gemini': settings.gemini_timeout_ms, 'groq': settings.groq_timeout_ms,
                               'compiler_total': settings.compiler_total_budget_ms, 'commit_reserve': 800},
+              'gemini_thinking_level': args.gemini_thinking_level,
               'diagnostic_selected_cases': args.only_cases or None,
               'benchmark_intercase_delay_ms': args.intercase_delay_ms,
               'fault_injection': {'primary': args.inject_primary, 'real_groq_network': bool(args.inject_primary),
@@ -283,7 +296,7 @@ async def run(args):
     if args.cache_benchmark:
         return await run_cached(args, settings, report)
     providers = ['gemini', 'groq'] if args.provider == 'all' else [args.provider]
-    async with httpx.AsyncClient(transport=InjectedPrimaryTransport(args.inject_primary) if args.inject_primary else httpx.AsyncHTTPTransport(retries=0), trust_env=False,
+    async with httpx.AsyncClient(transport=InjectedPrimaryTransport(args.inject_primary, settings.gemini_timeout_ms / 1000) if args.inject_primary else httpx.AsyncHTTPTransport(retries=0), trust_env=False,
                                  event_hooks={'response': [response_observer(report, args.artifact_dir)]}) as client:
         for provider in providers:
             model = settings.gemini_model if provider == 'gemini' else settings.groq_model
@@ -300,7 +313,8 @@ async def run(args):
                 timeout = (settings.gemini_timeout_ms if provider == 'gemini' else settings.groq_timeout_ms) / 1000
                 try:
                     async with asyncio.timeout(timeout):
-                        generated = await request_provider(provider, settings, client, INSTRUCTIONS, case['raw'], timeout)
+                        configured = ThinkingProbeSettings(settings, args.gemini_thinking_level) if args.gemini_thinking_level else settings
+                        generated = await request_provider(provider, configured, client, INSTRUCTIONS, case['raw'], timeout)
                         entry['schema_accepted'] = VALIDATOR.is_valid(generated)
                         if args.artifact_dir:
                             target = Path(args.artifact_dir) / (case['name'] + '-transport.json')
@@ -351,5 +365,6 @@ if __name__ == '__main__':
     parser.add_argument('--groq-timeout-ms', type=int)
     parser.add_argument('--artifact-dir')
     parser.add_argument('--gemini-model')
+    parser.add_argument('--gemini-thinking-level', choices=['minimal','low','medium','high'])
     parser.add_argument('--groq-model')
     raise SystemExit(asyncio.run(run(parser.parse_args())))

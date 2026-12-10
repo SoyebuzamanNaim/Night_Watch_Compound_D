@@ -377,13 +377,15 @@ async def run(args):
               'fixture': str(fixture_path.relative_to(APP_ROOT)),
               'fixture_sha256': hashlib.sha256(fixture_path.read_bytes()).hexdigest(),
               'provider_mocked': False, 'external_timeout_seconds': 8,
+              'scope': 'empty-rules baseline only; provider phases NOT_RUN' if args.empty_only else 'provider phases and deterministic baseline',
               'hidden_tests_run': False,
               'metric_scope': 'External per-request wall time only. DB pool/gap/compiler/engine/commit timings need separate server evidence.'}
     try:
-        try:
-            report['provider_exercise'] = await benchmark.provider_phases()
-        except Exception as exc:
-            report['provider_phase_error'] = type(exc).__name__
+        if not args.empty_only:
+            try:
+                report['provider_exercise'] = await benchmark.provider_phases()
+            except Exception as exc:
+                report['provider_phase_error'] = type(exc).__name__
         # Provider failures never prevent the independent no-model baseline.
         try:
             report['empty_rules_baseline'] = await benchmark.empty_rules_phases(args.history_events)
@@ -399,12 +401,15 @@ async def run(args):
         wave_ok = report.get('empty_rules_baseline', {}).get('all_wave_deliveries_launched_within_100ms', False)
         report['status'] = 'PASS' if (not report.get('provider_phase_error') and not report.get('empty_rules_phase_error') and benchmark.records
                                    and all(record['passed'] for record in benchmark.records) and wave_ok) else 'FAIL'
+        if args.empty_only and report['status'] == 'PASS':
+            report['status'] = 'PASS_BASELINE_ONLY'
+            report['command'].append('--empty-only')
         args.report.parent.mkdir(parents=True, exist_ok=True)
         args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
     print(json.dumps({'status': report['status'], 'summary': report['summary'],
                       'phases': {name: value['status'] for name, value in report['phases'].items()},
                       'report': str(args.report)}, ensure_ascii=False))
-    return 0 if report['status'] == 'PASS' else 1
+    return 0 if report['status'] in {'PASS', 'PASS_BASELINE_ONLY'} else 1
 
 
 def arguments():
@@ -412,6 +417,7 @@ def arguments():
     parser.add_argument('--base-url', required=True, help='Actual running HTTP(S) API base URL; never starts a mock server.')
     parser.add_argument('--report', required=True, type=Path, help='JSON evidence output path.')
     parser.add_argument('--history-events', type=int, default=100, help='Valid warmup events per empty-rules session (default: 100).')
+    parser.add_argument('--empty-only', action='store_true', help='Run only the deterministic baseline; explicitly leaves real-provider phases NOT_RUN.')
     args = parser.parse_args()
     parsed = urlsplit(args.base_url)
     if parsed.scheme not in {'http', 'https'} or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment:

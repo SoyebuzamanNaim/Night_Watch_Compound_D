@@ -17,33 +17,52 @@ from app.compiler.validation import REGISTRY, REGISTRY_HASH, InvalidArtifact, lo
 from app.models import CompilationFailure
 
 LOGGER = logging.getLogger(__name__)
-COMPILER_VERSION = 'night-watch-compiler-1'
+COMPILER_VERSION = 'night-watch-compiler-2'
 BASE_INSTRUCTIONS = (Path(__file__).parent / 'instructions.txt').read_text()
 SCHEMA_HASH = sha256(json.dumps(TRANSPORT_SCHEMA, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-# Compact the complete semantic catalog by factoring its repeated columns, never omitting keywords.
-# Provenance/source page descriptions stay in the shipped original registry and its content hash.
+# Factor repeated semantic columns; expand refs to recover every original catalog row exactly.
 FEATURE_COLUMNS = ['keyword', 'value_type', 'measure', 'history_event_types', 'group_key', 'filters',
                    'window_minutes', 'include_current_event', 'empty_value', 'value_path']
+TYPE_SETS = {}
+GROUP_KEYS = {}
+
+
+def _ref(mapping, value, prefix):
+    for key, stored in mapping.items():
+        if stored == value:
+            return key
+    key = prefix + str(len(mapping))
+    mapping[key] = value
+    return key
+
+
+def _feature_row(feature):
+    row = []
+    for key in FEATURE_COLUMNS:
+        value = feature[key]
+        if key == 'history_event_types':
+            value = _ref(TYPE_SETS, value, 'T')
+        elif key == 'group_key':
+            value = _ref(GROUP_KEYS, [value['current'], value['history']], 'K')
+        row.append(value)
+    return row
+
+
+FEATURE_ROWS = [_feature_row(f) for f in REGISTRY['features']]
+BUILTIN_ROWS = [[b['keyword'], b['value_type'], _ref(TYPE_SETS, b['applies_to_event_types'], 'T'), b['expression']]
+                for b in REGISTRY['builtins']]
 COMPACT_REGISTRY = {
-    'common_semantics': REGISTRY['common_semantics'],
+    'semantics': 'History is this session entire valid processed nonduplicate night, including declined events and events before rule updates; exclude pending/invalid/lost/duplicates. Features apply only to outgoing money reaching rules. Use ts, never received_at. Keys match strict JSON types; absent/null current key gives null, historical missing key never matches. Windows include both ends. Only rows marked include_current add current event once. Empty values follow row. Sums skip absent amount. Distinct measurements preserve JSON types. Latest means largest eligible earlier seq, then read field; null/missing latest value stays null, never fall back. Minutes-since floors elapsed seconds/60; first_seen_days uses Dhaka calendar dates. Integers exact, bool not number. Undefined facts/windows use __MISSING__, never a nearest alias. Facts include every enabled-rule dependency including after stop, exclude event paths/disabled-only. Ignore event paths outside catalog.',
     'event_fields': REGISTRY['explicit_event_fields'],
-    'builtin_columns': ['keyword', 'value_type', 'applies_to_event_types', 'expression'],
-    'builtins': [[b[k] for k in ['keyword', 'value_type', 'applies_to_event_types', 'expression']]
-                 for b in REGISTRY['builtins']],
+    'event_type_sets': TYPE_SETS,
+    'group_keys': GROUP_KEYS,
+    'builtin_columns': ['keyword', 'value_type', 'applies_to_event_types_ref', 'expression'],
+    'builtins': BUILTIN_ROWS,
     'feature_columns': FEATURE_COLUMNS,
-    'features': [[f[k] if k != 'group_key' else [f[k]['current'], f[k]['history']]
-                  for k in FEATURE_COLUMNS] for f in REGISTRY['features']],
-    'feature_column_notes': {
-        'group_key': '[current-event dotted path, historical-event dotted path], strict JSON typed equality',
-        'filters': 'Every stated filter must hold, using the published operator semantics',
-        'window_minutes': 'null means no age limit; otherwise inclusive [current.ts-W,current.ts]',
-        'latest': 'For latest_value/minutes_since select largest processed eligible seq first; missing latest field is null',
-        'minutes_since': 'floor((current.ts-latest.ts)/60 seconds)',
-        'distinct_count': 'Ignore null/missing measurement; distinguish bool/number and other JSON types',
-        'sum': 'Skip events with no amount; all integer arithmetic is exact',
-        'missing': 'Absent/null current group key yields null, independently of the defined empty value',
-    },
+    'features': FEATURE_ROWS,
+    'refs': 'Feature history_event_types and builtin applies_to_event_types_ref reference event_type_sets. Feature group_key references group_keys:[current path,historical path]. window_minutes:null means no age limit; numeric W means inclusive[current.ts-W,current.ts]. Filters all must hold. Other columns are literal JSON values.',
 }
+
 INSTRUCTIONS = BASE_INSTRUCTIONS + '\nCOMPLETE SEMANTIC KEYWORD REGISTRY (tabular rows use the listed columns):\n' + json.dumps(COMPACT_REGISTRY, ensure_ascii=False, separators=(',', ':'))
 INSTRUCTIONS_HASH = sha256(INSTRUCTIONS.encode()).hexdigest()
 
@@ -82,7 +101,8 @@ class Compiler:
         value = {'input': raw, 'compiler': COMPILER_VERSION, 'instructions': INSTRUCTIONS_HASH,
                  'schema_version': SCHEMA_VERSION, 'schema_hash': SCHEMA_HASH, 'registry_hash': REGISTRY_HASH,
                  'providers': ['gemini', 'groq'], 'models': [self.settings.gemini_model, self.settings.groq_model],
-                 'api': {'gemini': ['v1beta/interactions', API_REVISION, 'stateless-json-schema'],
+                 'api': {'gemini': ['v1beta/interactions', API_REVISION, 'stateless-json-schema',
+                                    {'thinking_level': getattr(self.settings, 'gemini_thinking_level', None)}],
                          'groq': ['openai/v1/chat/completions', 'strict-json-schema', 'low', False]},
                  'timeouts_ms': [self.settings.compiler_total_budget_ms, self.settings.gemini_timeout_ms,
                                  self.settings.groq_timeout_ms], 'commit_reserve_ms': 800}

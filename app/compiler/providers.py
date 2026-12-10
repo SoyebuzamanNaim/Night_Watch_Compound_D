@@ -63,6 +63,11 @@ async def request_provider(provider, settings, client, instructions, raw, timeou
         payload = {'model': settings.gemini_model, 'system_instruction': instructions,
                    'input': canonical(raw), 'store': False,
                    'response_format': {'type': 'text', 'mime_type': 'application/json', 'schema': TRANSPORT_SCHEMA}}
+        thinking = getattr(settings, 'gemini_thinking_level', None)
+        if thinking is not None:
+            if thinking not in {'minimal', 'low', 'medium', 'high'}:
+                raise ProviderFailure('invalid_thinking_configuration')
+            payload['generation_config'] = {'thinking_level': thinking}
         extractor = gemini_text
     else:
         if not settings.groq_api_key:

@@ -3,8 +3,9 @@ services:
     name: night-watch
     runtime: python
     plan: free
+    region: singapore
     numInstances: 1
-    autoDeployTrigger: off
+    autoDeployTrigger: 'off'
     healthCheckPath: /health
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port "$PORT" --workers 1
@@ -24,4 +25,8 @@ services:
       - key: GEMINI_MODEL
         value: gemini-3.5-flash-lite
       - key: GROQ_MODEL
-        value: openai/gpt-oss-20b
+        value: openai/gpt-oss-120b
+      - key: GEMINI_TIMEOUT_MS
+        value: "2500"
+      - key: GROQ_TIMEOUT_MS
+        value: "2500"

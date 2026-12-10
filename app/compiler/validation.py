@@ -40,12 +40,18 @@ def strict_json(text):
         result = {}
         for key, value in pairs:
             if key in result:
-                raise InvalidArtifact('Duplicate JSON object key')
+                # Groq strict mode can repeat the same member. Identical values have one
+                # unambiguous meaning; conflicting members remain invalid, with strict types.
+                if not exact_json(result[key], value):
+                    raise InvalidArtifact('Conflicting duplicate JSON object key')
+                continue
             result[key] = value
         return result
 
     try:
         return json.loads(text, parse_constant=reject_constant, object_pairs_hook=object_pairs)
+    except InvalidArtifact:
+        raise
     except (ValueError, TypeError, RecursionError):
         raise InvalidArtifact('Malformed JSON') from None
 
