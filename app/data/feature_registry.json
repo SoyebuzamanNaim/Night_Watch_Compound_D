@@ -1,0 +1,1936 @@
+{
+  "schema_version": 1,
+  "purpose": "Normative-catalog transcription for implementation and independent conformance review. This file is data, not an implemented feature engine.",
+  "sources": [
+    {
+      "path": "sources/Night_Watch_Rule_Language.pdf",
+      "pages": [
+        5,
+        6,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    {
+      "path": "sources/Night_Watch_Problem_Statement.pdf",
+      "pages": [
+        8,
+        9,
+        10,
+        11,
+        13,
+        14
+      ]
+    }
+  ],
+  "counts": {
+    "feature_catalog_rows_before_expansion": 39,
+    "parameterized_rows": 3,
+    "expanded_feature_count": 49,
+    "built_in_count": 8,
+    "explicit_event_field_count": 36
+  },
+  "expansion": {
+    "f.failed_logins_{N}m": [
+      20,
+      30,
+      45,
+      60
+    ],
+    "f.out_count_{N}m": [
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "f.out_sum_{N}m": [
+      15,
+      30,
+      60,
+      90
+    ]
+  },
+  "common_semantics": {
+    "history": "All valid nonduplicate events already processed in this session, in seq order, regardless of outcome; include early pipeline declines. Invalid, duplicate, lost, and not-yet-processed events are excluded.",
+    "updates": "Every feature sees all preceding history, including events before the ruleset first referenced it.",
+    "rule_engine_only": "Only money-out events reaching step 4 compute returned facts. Valid bypassed events still enter history.",
+    "key_matching": "A missing/null current key makes the feature null. A historical event with a missing/null key cannot match. Composite keys require all components.",
+    "time_basis": "Use ts, never received_at. History already precedes current seq; valid ts increases with seq.",
+    "integer_math": "Preserve exact JSON integer values beyond 32 bits; do not use floating-point money or division.",
+    "unknown_fact": "Undefined keyword or unsupported window resolves to missing. Compile to an explicit unknown-fact representation; do not invent a feature and do not fail the whole ruleset merely because the concept is unsupported.",
+    "current_inclusion": "Only the six explicitly marked features include the current event, once, if its type/filter/key qualify. Do not append current event to history before evaluating excluding-current features.",
+    "latest": "Select the latest eligible event first. A missing/null requested field on that event yields null; do not select an older non-null value.",
+    "facts_output": "Return every known enabled-rule-referenced built-in and feature, even when its rule never matches or evaluation stops earlier. Do not echo event.*. Missing is JSON null.",
+    "extra_event_paths": "See SEMANTICS.md and ASSUMPTIONS.md: general event.<path> wording and exhaustive catalog/ignore-extra-field wording need organizer clarification."
+  },
+  "explicit_event_fields": [
+    "event.type",
+    "event.amount",
+    "event.account_id",
+    "event.customer.id",
+    "event.customer.segment",
+    "event.customer.age_band",
+    "event.customer.account_age_days",
+    "event.customer.last_active_days",
+    "event.customer.avg_monthly_out",
+    "event.customer.home_geo",
+    "event.geo",
+    "event.device_id",
+    "event.rail",
+    "event.memo",
+    "event.counterparty.account_id",
+    "event.counterparty.bank",
+    "event.counterparty.name",
+    "event.counterparty.first_seen",
+    "event.agent_id",
+    "event.card_id",
+    "event.merchant.id",
+    "event.merchant.category",
+    "event.merchant.country",
+    "event.entry_mode",
+    "event.biller_category",
+    "event.source",
+    "event.source_country",
+    "event.success",
+    "event.old_device_id",
+    "event.new_device_id",
+    "event.method",
+    "event.beneficiary.account_id",
+    "event.beneficiary.bank",
+    "event.beneficiary.name",
+    "event.ref_seq",
+    "event.verdict"
+  ],
+  "builtins": [
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "account.balance",
+      "value_type": "integer",
+      "applies_to_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "expression": "Spendable available balance immediately before this event; before its debit/reservation.",
+      "inputs": [
+        "session account state",
+        "account_id"
+      ],
+      "group_key": null,
+      "history_event_types": [],
+      "filters": [],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "txn.hour",
+      "value_type": "integer",
+      "applies_to_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "expression": "Hour 0..23 of current.ts in Asia/Dhaka.",
+      "inputs": [
+        "ts"
+      ],
+      "group_key": null,
+      "history_event_types": [],
+      "filters": [],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "txn.geo_is_home",
+      "value_type": "boolean",
+      "applies_to_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "expression": "Strict case-sensitive equality geo == customer.home_geo; missing if current event has no geo.",
+      "inputs": [
+        "geo",
+        "customer.home_geo"
+      ],
+      "group_key": null,
+      "history_event_types": [],
+      "filters": [],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "txn.amount_pct_of_monthly_avg",
+      "value_type": "integer",
+      "applies_to_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "expression": "floor(amount * 100 / max(1, customer.avg_monthly_out)), using exact integer arithmetic.",
+      "inputs": [
+        "amount",
+        "customer.avg_monthly_out"
+      ],
+      "group_key": null,
+      "history_event_types": [],
+      "filters": [],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "counterparty.is_new",
+      "value_type": "boolean",
+      "applies_to_event_types": [
+        "TRANSFER"
+      ],
+      "expression": "counterparty.first_seen is null; its key is required on a valid TRANSFER.",
+      "inputs": [
+        "counterparty.first_seen"
+      ],
+      "group_key": null,
+      "history_event_types": [],
+      "filters": [],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "counterparty.first_seen_days",
+      "value_type": "integer",
+      "applies_to_event_types": [
+        "TRANSFER"
+      ],
+      "expression": "date(current.ts in Asia/Dhaka) - counterparty.first_seen, in calendar days; null when first_seen is null.",
+      "inputs": [
+        "ts",
+        "counterparty.first_seen"
+      ],
+      "group_key": null,
+      "history_event_types": [],
+      "filters": [],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": false,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "counterparty.confirmed_fraud",
+      "value_type": "boolean",
+      "applies_to_event_types": [
+        "TRANSFER"
+      ],
+      "expression": "Whether this session has a processed FRAUD verdict on a processed transfer to this payee, independent of that transfer decision. False before such confirmation.",
+      "inputs": [
+        "counterparty.account_id",
+        "session confirmed-fraud payee set"
+      ],
+      "group_key": {
+        "current": "counterparty.account_id",
+        "history": "referenced TRANSFER.counterparty.account_id"
+      },
+      "history_event_types": [
+        "ANALYST_VERDICT"
+      ],
+      "filters": [
+        {
+          "path": "verdict",
+          "op": "eq",
+          "value": "FRAUD"
+        },
+        {
+          "path": "referenced_event.type",
+          "op": "eq",
+          "value": "TRANSFER"
+        }
+      ],
+      "temporal_latest": null
+    },
+    {
+      "include_current_event": false,
+      "window_minutes": null,
+      "empty_value": null,
+      "missing_input_value": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          5,
+          6,
+          11
+        ],
+        "section": "1.5 and 2, Built-in facts"
+      },
+      "keyword": "counterparty.mins_since_beneficiary_add",
+      "value_type": "integer",
+      "applies_to_event_types": [
+        "TRANSFER"
+      ],
+      "expression": "floor((current.ts - latest_matching_BENEFICIARY_ADD.ts) / 60 seconds); null if never added.",
+      "inputs": [
+        "customer.id",
+        "counterparty.account_id",
+        "ts"
+      ],
+      "group_key": [
+        {
+          "current": "customer.id",
+          "history": "customer.id"
+        },
+        {
+          "current": "counterparty.account_id",
+          "history": "beneficiary.account_id"
+        }
+      ],
+      "history_event_types": [
+        "BENEFICIARY_ADD"
+      ],
+      "filters": [],
+      "temporal_latest": "largest processed seq with both matching keys; no window"
+    }
+  ],
+  "features": [
+    {
+      "keyword": "f.agents_90m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "MFS_CASHOUT"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 90,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": true,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "agent_id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          11
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.bills_20m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 20,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          11
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.card_30m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          11
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.card_cnt_5m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 5,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.card_count_10m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 10,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.card_max_120m",
+      "value_type": "integer",
+      "measure": "max",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 120,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": true,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.card_max_30m",
+      "value_type": "integer",
+      "measure": "max",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.card_txn_15m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 15,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.cash_count_60m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "MFS_CASHOUT"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.cash_max_45m",
+      "value_type": "integer",
+      "measure": "max",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "MFS_CASHOUT"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 45,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.cashouts_10m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "MFS_CASHOUT"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 10,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.cp_senders_30m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "counterparty.account_id",
+        "history": "counterparty.account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": true,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "account_id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.cust_amt_60m",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts.",
+      "notes": "The explicit type list includes LOGIN. Do not silently rewrite it as all outgoing money or transfers only; logins without amount contribute nothing. See SEMANTICS.md for extra-field ambiguity."
+    },
+    {
+      "keyword": "f.dev_big_60m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT"
+      ],
+      "group_key": {
+        "current": "device_id",
+        "history": "device_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "amount",
+          "op": "gte",
+          "value": 10000
+        }
+      ],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      },
+      "notes": "Use the literal device key and type list. Standard MFS_CASHOUT events do not require device_id; a historical event without it cannot share a key. Do not substitute agent_id or customer.id."
+    },
+    {
+      "keyword": "f.dev_fail_30m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "device_id",
+        "history": "device_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          12
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.dev_people_60m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN",
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "device_id",
+        "history": "device_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "customer.id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.devices_60m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "device_id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.failed_25m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": 25,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.failed_logins_20m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": 20,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.failed_logins_30m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.failed_logins_45m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": 45,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.failed_logins_60m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.last_memo",
+      "value_type": "string",
+      "measure": "latest_value",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "memo",
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "latest_value_missing_policy": "If the latest eligible event lacks the value or has null, return null; do not search further back."
+    },
+    {
+      "keyword": "f.last_out_memo",
+      "value_type": "string",
+      "measure": "latest_value",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "memo",
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "latest_value_missing_policy": "If the latest eligible event lacks the value or has null, return null; do not search further back."
+    },
+    {
+      "keyword": "f.last_reset_method",
+      "value_type": "string",
+      "measure": "latest_value",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "PASSWORD_RESET"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "method",
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "latest_value_missing_policy": "If the latest eligible event lacks the value or has null, return null; do not search further back."
+    },
+    {
+      "keyword": "f.mins_since_device_change",
+      "value_type": "integer",
+      "measure": "minutes_since",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "DEVICE_CHANGE"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "rounding": "floor((current.ts - latest_eligible.ts) / 60 seconds)"
+    },
+    {
+      "keyword": "f.mins_since_fail",
+      "value_type": "integer",
+      "measure": "minutes_since",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": false
+        }
+      ],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "rounding": "floor((current.ts - latest_eligible.ts) / 60 seconds)"
+    },
+    {
+      "keyword": "f.mins_since_login",
+      "value_type": "integer",
+      "measure": "minutes_since",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "LOGIN"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "success",
+          "op": "eq",
+          "value": true
+        }
+      ],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "rounding": "floor((current.ts - latest_eligible.ts) / 60 seconds)"
+    },
+    {
+      "keyword": "f.mins_since_out",
+      "value_type": "integer",
+      "measure": "minutes_since",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "rounding": "floor((current.ts - latest_eligible.ts) / 60 seconds)"
+    },
+    {
+      "keyword": "f.mins_since_reset",
+      "value_type": "integer",
+      "measure": "minutes_since",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "PASSWORD_RESET"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "rounding": "floor((current.ts - latest_eligible.ts) / 60 seconds)"
+    },
+    {
+      "keyword": "f.mins_since_sim_swap",
+      "value_type": "integer",
+      "measure": "minutes_since",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "SIM_SWAP"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          13
+        ],
+        "section": "2, Features"
+      },
+      "rounding": "floor((current.ts - latest_eligible.ts) / 60 seconds)"
+    },
+    {
+      "keyword": "f.new_device",
+      "value_type": "string",
+      "measure": "latest_value",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "DEVICE_CHANGE"
+      ],
+      "group_key": {
+        "current": "customer.id",
+        "history": "customer.id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": null,
+      "window_interval": null,
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "new_device_id",
+      "temporal_latest": "largest processed seq among eligible earlier events; no age limit",
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "latest_value_missing_policy": "If the latest eligible event lacks the value or has null, return null; do not search further back."
+    },
+    {
+      "keyword": "f.out_cnt_60m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.out_count_10m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 10,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.out_count_15m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 15,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.out_count_20m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 20,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.out_count_25m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 25,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.out_count_30m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.out_new_sum_90m",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "counterparty.first_seen",
+          "op": "is_missing",
+          "value": null
+        }
+      ],
+      "window_minutes": 90,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts."
+    },
+    {
+      "keyword": "f.out_sum_30m_inc",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": true,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts."
+    },
+    {
+      "keyword": "f.out_sum_15m",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 15,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts."
+    },
+    {
+      "keyword": "f.out_sum_30m",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 30,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts."
+    },
+    {
+      "keyword": "f.out_sum_60m",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts."
+    },
+    {
+      "keyword": "f.out_sum_90m",
+      "value_type": "integer",
+      "measure": "sum",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER",
+        "MFS_CASHOUT",
+        "CARD_TXN",
+        "BILL_PAY"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 90,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "missing_measurement_policy": "Skip events with no event.amount; valid money events have integer amounts."
+    },
+    {
+      "keyword": "f.payers_60m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "counterparty.account_id",
+        "history": "counterparty.account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "account_id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.senders_15m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "counterparty.account_id",
+        "history": "counterparty.account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 15,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": true,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "account_id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.senders_to_cp_60m",
+      "value_type": "integer",
+      "measure": "distinct_count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "counterparty.account_id",
+        "history": "counterparty.account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": true,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": "account_id",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      },
+      "distinct_equality": "Type-tagged JSON equality; numbers and booleans are different types."
+    },
+    {
+      "keyword": "f.small_card_10m",
+      "value_type": "integer",
+      "measure": "count",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "CARD_TXN"
+      ],
+      "group_key": {
+        "current": "card_id",
+        "history": "card_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [
+        {
+          "path": "amount",
+          "op": "lte",
+          "value": 100
+        }
+      ],
+      "window_minutes": 10,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": 0,
+      "missing_current_group_key_value": null,
+      "value_path": null,
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          14
+        ],
+        "section": "2, Features"
+      }
+    },
+    {
+      "keyword": "f.tr_max_60m",
+      "value_type": "integer",
+      "measure": "max",
+      "available_on": "events that reach the rule engine; missing when current grouping key is absent or null",
+      "history_event_types": [
+        "TRANSFER"
+      ],
+      "group_key": {
+        "current": "account_id",
+        "history": "account_id",
+        "comparison": "strict JSON typed equality"
+      },
+      "filters": [],
+      "window_minutes": 60,
+      "window_interval": "[current.ts - window_minutes, current.ts], both ends included",
+      "include_current_event": false,
+      "empty_value": null,
+      "missing_current_group_key_value": null,
+      "value_path": "amount",
+      "temporal_latest": null,
+      "source": {
+        "path": "sources/Night_Watch_Rule_Language.pdf",
+        "pages": [
+          15
+        ],
+        "section": "2, Features"
+      }
+    }
+  ]
+}

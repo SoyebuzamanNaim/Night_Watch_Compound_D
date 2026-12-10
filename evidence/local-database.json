@@ -1,0 +1,6 @@
+{
+  "provider": "local PostgreSQL via pgserver 0.1.4",
+  "data_directory": "/tmp/night-watch-pg-t5g4m4hd",
+  "status": "RUNNING",
+  "supabase": false
+}
