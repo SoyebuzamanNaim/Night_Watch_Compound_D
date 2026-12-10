@@ -6,7 +6,7 @@ import pytest
 from app.rules import MISSING, OPERATORS, evaluate_condition, evaluate_leaf
 from tests.builders import event
 
-VECTORS = json.loads((Path(__file__).resolve().parents[2] / 'prompt/tests/OPERATOR_VECTORS.json').read_text())
+VECTORS = json.loads((Path(__file__).resolve().parents[1] / 'contest_pack/tests/OPERATOR_VECTORS.json').read_text())
 
 
 def test_vector_count_and_operator_coverage():

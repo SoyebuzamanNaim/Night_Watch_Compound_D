@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____________ test_http_error_shapes_and_invalid_does_not_consume ______________
+
+client = <httpx.AsyncClient object at 0x7c3fe19c6360>
+
+    async def test_http_error_shapes_and_invalid_does_not_consume(client):
+        sid = await begin(client)
+        original = event(sid=sid)
+        for e, code in [(dict(original, amount=True), 'INVALID_FIELD'), (dict(original, amount=None), 'MISSING_FIELD'),
+                        (dict(original, type='UNKNOWN'), 'UNKNOWN_TYPE'), (dict(original, account_id='X'), 'UNKNOWN_ACCOUNT'),
+                        (dict(original, session_id='never-' + uuid.uuid4().hex), 'UNKNOWN_SESSION')]:
+            response = await client.post('/decide', json=e)
+            assert (response.status_code, response.json()) == (400, {'error': code})
+        accepted = await client.post('/decide', json=original)
+        assert accepted.status_code == 200
+        assert accepted.json()['balance_after'] == 70
+        mismatch = await client.post('/decide', json=dict(original, amount=31))
+        assert (mismatch.status_code, mismatch.json()) == (409, {'error': 'PAYLOAD_MISMATCH'})
+        replayed = await client.post('/decide', json=original)
+>       assert replayed.content == accepted.content
+E       assert b'{"facts":{}...ed_rules":[]}' == b'{"decision"...","facts":{}}'
+E         
+E         At index 2 diff: b'f' != b'd'
+E         Use -v to get more diff
+
+tests/test_api_contract.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_api_contract.py::test_http_error_shapes_and_invalid_does_not_consume
+1 failed in 0.37s

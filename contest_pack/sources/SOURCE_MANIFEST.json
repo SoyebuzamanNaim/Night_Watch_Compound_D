@@ -1,0 +1,26 @@
+[
+  {
+    "path": "sources/Byte-City-Rulebook.pdf",
+    "size_bytes": 2279428,
+    "sha256": "5ed9d4c7b3cd8c5ca0adb2d45f6f270e4a8fdce39eed493a309c58b5a871a28a",
+    "origin": "Unmodified user-provided competition attachment"
+  },
+  {
+    "path": "sources/Night_Watch_Problem_Statement.pdf",
+    "size_bytes": 237083,
+    "sha256": "dddc3c9672f06600780e4ff187b039eff09a96a75a37ea939e4e5e8e5f27ff93",
+    "origin": "Unmodified user-provided competition attachment"
+  },
+  {
+    "path": "sources/Night_Watch_Rule_Language.pdf",
+    "size_bytes": 219836,
+    "sha256": "430bd5bc66e59d053ec5e6196f2e5f7f85a370b799272c07552ea72515dc6404",
+    "origin": "Unmodified user-provided competition attachment"
+  },
+  {
+    "path": "sources/Night_Watch_Night_0.json",
+    "size_bytes": 6336,
+    "sha256": "d6519716a420d0297d322d9793291680e7938687232bc98f3be4b12d6786ed2b",
+    "origin": "Unmodified user-provided competition attachment"
+  }
+]

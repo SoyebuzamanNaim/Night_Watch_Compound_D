@@ -1,8 +1,9 @@
 """Start a disposable local Postgres; URI goes only to an ignored local file."""
-from pathlib import Path
 import json
-import tempfile
 import shlex
+import tempfile
+from pathlib import Path
+
 import pgserver
 
 path = Path(tempfile.mkdtemp(prefix='night-watch-pg-'))

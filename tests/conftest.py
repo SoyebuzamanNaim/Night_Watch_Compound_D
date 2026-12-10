@@ -1,5 +1,6 @@
-from pathlib import Path
 import shlex
+from pathlib import Path
+
 import pytest
 
 from app.db import PostgresRepository

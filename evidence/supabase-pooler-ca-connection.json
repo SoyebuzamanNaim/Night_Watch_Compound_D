@@ -1,0 +1,13 @@
+{
+  "stage": "supabase-session-pooler-with-official-ca",
+  "started": "2026-12-10T13:41:55.646502+00:00",
+  "environment": "Supabase",
+  "tls": "verify-full hostname+CA",
+  "certificate_source": "official Supabase dashboard custom-content.json template, env=prod",
+  "certificate_download_url": "https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt",
+  "certificate_sha256": "700723581420dd1ac98fd7e9ac529f0ef210eadcaf87fc868a3ad7d114c2f3b7",
+  "server_version": "17.12",
+  "existing_application_schema": false,
+  "status": "PASS",
+  "finished": "2026-12-10T13:41:56.541520+00:00"
+}

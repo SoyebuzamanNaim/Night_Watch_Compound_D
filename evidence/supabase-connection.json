@@ -1,0 +1,10 @@
+{
+  "stage": "supabase-direct-connection",
+  "started": "2026-12-10T13:16:49.306643+00:00",
+  "tls": "verify-full system CA",
+  "connection_mode": "direct supplied by user",
+  "environment": "hosted Supabase",
+  "status": "FAIL",
+  "error_class": "OSError",
+  "finished": "2026-12-10T13:16:49.388063+00:00"
+}

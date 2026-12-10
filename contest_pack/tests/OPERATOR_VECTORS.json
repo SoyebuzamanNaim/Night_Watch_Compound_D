@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "purpose": "Hand-curated independent expected values; no application implementation is included. Do not regenerate expected values by calling the implementation under test.",
+  "source": {
+    "path": "sources/Night_Watch_Rule_Language.pdf",
+    "pages": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "sections": [
+      "1.3",
+      "1.4",
+      "1.5",
+      "1.6",
+      "1.7"
+    ]
+  },
+  "usage": {
+    "fact_present_false": "Supply the implementation missing sentinel, not a present JSON null. Both should behave identically for these operators, but retain separate cases.",
+    "value": "Literal operand, never inferred from Python type coercion.",
+    "scope": "Some wrong-operand-type vectors intentionally stress the total leaf evaluator; grader rulesets themselves are well formed.",
+    "condition_facts": "Keys absent from facts resolve to missing. Unknown named concepts must be represented as missing, with no model lookup.",
+    "integer_loading": "Load with an exact-integer JSON parser. Standard Python json preserves these integers."
+  },
+  "leaf_vectors": [
+    {
+      "id": "eq_integer",
+      "fact_present": true,
+      "fact": 7,
+      "operator": "eq",
+      "value": 7,
+      "expected": true,
+      "rationale": "Exact integer equality."
+    },
+    {
+      "id": "eq_case_sensitive",
+      "fact_present": true,
+      "fact": "Cash",
+      "operator": "eq",
+      "value": "cash",
+      "expected": false,
+      "rationale": "eq does not lowercase."
+    },
+    {
+      "id": "eq_no_trimming",
+      "fact_present": true,
+      "fact": " Cash",
+      "operator": "eq",
+      "value": "Cash",
+      "expected": false,
+      "rationale": "eq does not trim."
+    },
+    {
+      "id": "eq_boolean_not_number",
+      "fact_present": true,
+      "fact": true,
+      "operator": "eq",
+      "value": 1,
+      "expected": false,
+      "rationale": "Booleans and numbers are different JSON types."
+    },
+    {
+      "id": "eq_number_not_string",
+      "fact_present": true,
+      "fact": 7000,
+      "operator": "eq",
+      "value": "7000",
+      "expected": false,
+      "rationale": "Numeric text is not coerced."
+    },
+    {
+      "id": "eq_missing",
+      "fact_present": false,
+      "fact": null,
+      "operator": "eq",
+      "value": null,
+      "expected": false,
+      "rationale": "Missing is false even against null."
+    },
+    {
+      "id": "eq_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "eq",
+      "value": null,
+      "expected": false,
+      "rationale": "Null is missing for all non-is_missing leaves."
+    },
+    {
+      "id": "eq_large_exact",
+      "fact_present": true,
+      "fact": 9007199254740993,
+      "operator": "eq",
+      "value": 9007199254740993,
+      "expected": true,
+      "rationale": "Preserve integers beyond binary64 exact range."
+    },
+    {
+      "id": "eq_large_adjacent",
+      "fact_present": true,
+      "fact": 9007199254740993,
+      "operator": "eq",
+      "value": 9007199254740992,
+      "expected": false,
+      "rationale": "Adjacent large integers must remain distinct."
+    },
+    {
+      "id": "neq_integer",
+      "fact_present": true,
+      "fact": 7,
+      "operator": "neq",
+      "value": 8,
+      "expected": true,
+      "rationale": "Different integers."
+    },
+    {
+      "id": "neq_equal",
+      "fact_present": true,
+      "fact": 7,
+      "operator": "neq",
+      "value": 7,
+      "expected": false,
+      "rationale": "Equal integers."
+    },
+    {
+      "id": "neq_type_mismatch",
+      "fact_present": true,
+      "fact": true,
+      "operator": "neq",
+      "value": 1,
+      "expected": false,
+      "rationale": "A type mismatch makes neq false, not true."
+    },
+    {
+      "id": "neq_string_number",
+      "fact_present": true,
+      "fact": "7000",
+      "operator": "neq",
+      "value": 7000,
+      "expected": false,
+      "rationale": "Do not coerce or return ordinary language inequality."
+    },
+    {
+      "id": "neq_missing",
+      "fact_present": false,
+      "fact": null,
+      "operator": "neq",
+      "value": "x",
+      "expected": false,
+      "rationale": "Missing neq is false."
+    },
+    {
+      "id": "neq_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "neq",
+      "value": "x",
+      "expected": false,
+      "rationale": "Null neq is false."
+    },
+    {
+      "id": "gt_boundary",
+      "fact_present": true,
+      "fact": 50000,
+      "operator": "gt",
+      "value": 50000,
+      "expected": false,
+      "rationale": "Strict greater-than boundary."
+    },
+    {
+      "id": "gt_above",
+      "fact_present": true,
+      "fact": 50001,
+      "operator": "gt",
+      "value": 50000,
+      "expected": true,
+      "rationale": "One above boundary."
+    },
+    {
+      "id": "gt_boolean_fact",
+      "fact_present": true,
+      "fact": true,
+      "operator": "gt",
+      "value": 0,
+      "expected": false,
+      "rationale": "Bool cannot be a numeric fact."
+    },
+    {
+      "id": "gt_string_fact",
+      "fact_present": true,
+      "fact": "50001",
+      "operator": "gt",
+      "value": 50000,
+      "expected": false,
+      "rationale": "String cannot be a numeric fact."
+    },
+    {
+      "id": "gt_missing",
+      "fact_present": false,
+      "fact": null,
+      "operator": "gt",
+      "value": 0,
+      "expected": false,
+      "rationale": "Missing numeric fact."
+    },
+    {
+      "id": "gte_boundary",
+      "fact_present": true,
+      "fact": 50000,
+      "operator": "gte",
+      "value": 50000,
+      "expected": true,
+      "rationale": "Inclusive lower bound."
+    },
+    {
+      "id": "gte_below",
+      "fact_present": true,
+      "fact": 49999,
+      "operator": "gte",
+      "value": 50000,
+      "expected": false,
+      "rationale": "One below boundary."
+    },
+    {
+      "id": "gte_boolean_value",
+      "fact_present": true,
+      "fact": 1,
+      "operator": "gte",
+      "value": true,
+      "expected": false,
+      "rationale": "Numeric operator requires integer threshold, not bool."
+    },
+    {
+      "id": "gte_string_value",
+      "fact_present": true,
+      "fact": 7000,
+      "operator": "gte",
+      "value": "7000",
+      "expected": false,
+      "rationale": "String threshold does not satisfy numeric comparison."
+    },
+    {
+      "id": "gte_large",
+      "fact_present": true,
+      "fact": 18446744073709551617,
+      "operator": "gte",
+      "value": 18446744073709551616,
+      "expected": true,
+      "rationale": "Exact unbounded-integer comparison."
+    },
+    {
+      "id": "lt_boundary",
+      "fact_present": true,
+      "fact": 60,
+      "operator": "lt",
+      "value": 60,
+      "expected": false,
+      "rationale": "Strict less-than boundary."
+    },
+    {
+      "id": "lt_below",
+      "fact_present": true,
+      "fact": 59,
+      "operator": "lt",
+      "value": 60,
+      "expected": true,
+      "rationale": "One below boundary."
+    },
+    {
+      "id": "lt_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "lt",
+      "value": 60,
+      "expected": false,
+      "rationale": "Null fact is missing."
+    },
+    {
+      "id": "lt_boolean_value",
+      "fact_present": true,
+      "fact": 0,
+      "operator": "lt",
+      "value": true,
+      "expected": false,
+      "rationale": "Boolean threshold is not a number."
+    },
+    {
+      "id": "lte_boundary",
+      "fact_present": true,
+      "fact": 60,
+      "operator": "lte",
+      "value": 60,
+      "expected": true,
+      "rationale": "Inclusive upper bound."
+    },
+    {
+      "id": "lte_above",
+      "fact_present": true,
+      "fact": 61,
+      "operator": "lte",
+      "value": 60,
+      "expected": false,
+      "rationale": "One above boundary."
+    },
+    {
+      "id": "lte_negative",
+      "fact_present": true,
+      "fact": -5,
+      "operator": "lte",
+      "value": -5,
+      "expected": true,
+      "rationale": "Signed integer thresholds are valid in rules."
+    },
+    {
+      "id": "lte_boolean_fact",
+      "fact_present": true,
+      "fact": false,
+      "operator": "lte",
+      "value": 0,
+      "expected": false,
+      "rationale": "False is not zero."
+    },
+    {
+      "id": "in_match",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "in",
+      "value": [
+        "BD",
+        "IN"
+      ],
+      "expected": true,
+      "rationale": "One exact matching element."
+    },
+    {
+      "id": "in_empty",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "in",
+      "value": [],
+      "expected": false,
+      "rationale": "Empty in is false."
+    },
+    {
+      "id": "in_mixed_types",
+      "fact_present": true,
+      "fact": true,
+      "operator": "in",
+      "value": [
+        1,
+        "true"
+      ],
+      "expected": false,
+      "rationale": "Other-type elements never equal a boolean."
+    },
+    {
+      "id": "in_mixed_actual_match",
+      "fact_present": true,
+      "fact": true,
+      "operator": "in",
+      "value": [
+        1,
+        true
+      ],
+      "expected": true,
+      "rationale": "Same-type boolean element matches."
+    },
+    {
+      "id": "in_missing",
+      "fact_present": false,
+      "fact": null,
+      "operator": "in",
+      "value": [
+        null
+      ],
+      "expected": false,
+      "rationale": "Missing fact remains false."
+    },
+    {
+      "id": "in_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "in",
+      "value": [
+        null
+      ],
+      "expected": false,
+      "rationale": "Null fact remains false."
+    },
+    {
+      "id": "in_wrong_value_type",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "in",
+      "value": "BD",
+      "expected": false,
+      "rationale": "Membership operand must be an array."
+    },
+    {
+      "id": "not_in_absent",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "not_in",
+      "value": [
+        "IN"
+      ],
+      "expected": true,
+      "rationale": "No exactly equal element."
+    },
+    {
+      "id": "not_in_present",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "not_in",
+      "value": [
+        "BD"
+      ],
+      "expected": false,
+      "rationale": "An exact element exists."
+    },
+    {
+      "id": "not_in_empty",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "not_in",
+      "value": [],
+      "expected": true,
+      "rationale": "Empty not_in is true for a present suitable fact."
+    },
+    {
+      "id": "not_in_missing_empty",
+      "fact_present": false,
+      "fact": null,
+      "operator": "not_in",
+      "value": [],
+      "expected": false,
+      "rationale": "Missing overrides empty-list truth."
+    },
+    {
+      "id": "not_in_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "not_in",
+      "value": [
+        "BD"
+      ],
+      "expected": false,
+      "rationale": "Null not_in is false."
+    },
+    {
+      "id": "not_in_mixed_types",
+      "fact_present": true,
+      "fact": true,
+      "operator": "not_in",
+      "value": [
+        1,
+        "true"
+      ],
+      "expected": true,
+      "rationale": "Different-type elements are nonmatches; a well-formed array is accepted."
+    },
+    {
+      "id": "not_in_wrong_value_type",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "not_in",
+      "value": "IN",
+      "expected": false,
+      "rationale": "Operand is not an array."
+    },
+    {
+      "id": "contains_case",
+      "fact_present": true,
+      "fact": "Send CASH now",
+      "operator": "contains_any",
+      "value": [
+        "cash"
+      ],
+      "expected": true,
+      "rationale": "Lowercase both sides before substring matching."
+    },
+    {
+      "id": "contains_any_one",
+      "fact_present": true,
+      "fact": "send now",
+      "operator": "contains_any",
+      "value": [
+        "missing",
+        "SEND"
+      ],
+      "expected": true,
+      "rationale": "Any matching string is enough."
+    },
+    {
+      "id": "contains_substring",
+      "fact_present": true,
+      "fact": "cashout",
+      "operator": "contains_any",
+      "value": [
+        "cash"
+      ],
+      "expected": true,
+      "rationale": "Substring, not token or full-string equality."
+    },
+    {
+      "id": "contains_empty_list",
+      "fact_present": true,
+      "fact": "cash",
+      "operator": "contains_any",
+      "value": [],
+      "expected": false,
+      "rationale": "No needles never matches."
+    },
+    {
+      "id": "contains_empty_string",
+      "fact_present": true,
+      "fact": "",
+      "operator": "contains_any",
+      "value": [
+        ""
+      ],
+      "expected": true,
+      "rationale": "Empty needle matches a present empty string."
+    },
+    {
+      "id": "contains_nonempty_needle_empty_fact",
+      "fact_present": true,
+      "fact": "",
+      "operator": "contains_any",
+      "value": [
+        "cash"
+      ],
+      "expected": false,
+      "rationale": "Empty haystack does not contain a nonempty string."
+    },
+    {
+      "id": "contains_missing_empty_needle",
+      "fact_present": false,
+      "fact": null,
+      "operator": "contains_any",
+      "value": [
+        ""
+      ],
+      "expected": false,
+      "rationale": "Missing remains false even with empty needle."
+    },
+    {
+      "id": "contains_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "contains_any",
+      "value": [
+        "cash"
+      ],
+      "expected": false,
+      "rationale": "Null is missing."
+    },
+    {
+      "id": "contains_non_string_fact",
+      "fact_present": true,
+      "fact": 100,
+      "operator": "contains_any",
+      "value": [
+        "100"
+      ],
+      "expected": false,
+      "rationale": "Numeric fact is not stringified."
+    },
+    {
+      "id": "contains_non_string_element",
+      "fact_present": true,
+      "fact": "cash",
+      "operator": "contains_any",
+      "value": [
+        "cash",
+        1
+      ],
+      "expected": false,
+      "rationale": "The operator requires an array of strings; malformed value type is rejected as false."
+    },
+    {
+      "id": "contains_bangla_nfc",
+      "fact_present": true,
+      "fact": "কোড cash",
+      "operator": "contains_any",
+      "value": [
+        "কোড"
+      ],
+      "expected": true,
+      "rationale": "Bengali vowel sign O and its decomposed vowel-sign sequence normalize identically under NFC."
+    },
+    {
+      "id": "contains_nfc_latin",
+      "fact_present": true,
+      "fact": "café",
+      "operator": "contains_any",
+      "value": [
+        "café"
+      ],
+      "expected": true,
+      "rationale": "NFC applies to haystack and needle."
+    },
+    {
+      "id": "contains_lower_not_casefold",
+      "fact_present": true,
+      "fact": "Straße",
+      "operator": "contains_any",
+      "value": [
+        "strasse"
+      ],
+      "expected": false,
+      "rationale": "Use lowercase, not Unicode casefold expansion."
+    },
+    {
+      "id": "is_missing_absent",
+      "fact_present": false,
+      "fact": null,
+      "operator": "is_missing",
+      "value": "ignored",
+      "expected": true,
+      "rationale": "An absent fact is missing."
+    },
+    {
+      "id": "is_missing_null",
+      "fact_present": true,
+      "fact": null,
+      "operator": "is_missing",
+      "value": 999,
+      "expected": true,
+      "rationale": "Null is missing; value is ignored."
+    },
+    {
+      "id": "is_missing_empty_string",
+      "fact_present": true,
+      "fact": "",
+      "operator": "is_missing",
+      "value": null,
+      "expected": false,
+      "rationale": "An empty string is present."
+    },
+    {
+      "id": "is_missing_zero",
+      "fact_present": true,
+      "fact": 0,
+      "operator": "is_missing",
+      "value": null,
+      "expected": false,
+      "rationale": "Zero is present."
+    },
+    {
+      "id": "is_missing_false",
+      "fact_present": true,
+      "fact": false,
+      "operator": "is_missing",
+      "value": null,
+      "expected": false,
+      "rationale": "False is present."
+    },
+    {
+      "id": "is_missing_present",
+      "fact_present": true,
+      "fact": "BD",
+      "operator": "is_missing",
+      "value": [],
+      "expected": false,
+      "rationale": "Operand is ignored."
+    }
+  ],
+  "condition_vectors": [
+    {
+      "id": "empty_all",
+      "facts": {},
+      "condition": {
+        "all": []
+      },
+      "expected": true,
+      "rationale": "Empty conjunction is true."
+    },
+    {
+      "id": "empty_any",
+      "facts": {},
+      "condition": {
+        "any": []
+      },
+      "expected": false,
+      "rationale": "Empty disjunction is false."
+    },
+    {
+      "id": "not_missing_neq",
+      "facts": {},
+      "condition": {
+        "not": {
+          "fact": "event.memo",
+          "op": "neq",
+          "value": "cash"
+        }
+      },
+      "expected": true,
+      "rationale": "The missing neq leaf is false, then not makes it true."
+    },
+    {
+      "id": "not_unknown_concept",
+      "facts": {},
+      "condition": {
+        "not": {
+          "fact": "unknown.risk_score",
+          "op": "gt",
+          "value": 60
+        }
+      },
+      "expected": true,
+      "rationale": "An undefined concept is missing, not a compilation error."
+    },
+    {
+      "id": "empty_any_inside_all",
+      "facts": {},
+      "condition": {
+        "all": [
+          {
+            "all": []
+          },
+          {
+            "any": []
+          }
+        ]
+      },
+      "expected": false,
+      "rationale": "True and false is false."
+    },
+    {
+      "id": "strict_boolean_nested",
+      "facts": {
+        "counterparty.is_new": true,
+        "event.amount": 50000
+      },
+      "condition": {
+        "all": [
+          {
+            "fact": "counterparty.is_new",
+            "op": "eq",
+            "value": true
+          },
+          {
+            "any": [
+              {
+                "fact": "event.amount",
+                "op": "gte",
+                "value": 50000
+              },
+              {
+                "fact": "counterparty.is_new",
+                "op": "eq",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "expected": true,
+      "rationale": "Nested conditions preserve strict types and inclusive boundary."
+    },
+    {
+      "id": "not_empty_all",
+      "facts": {},
+      "condition": {
+        "not": {
+          "all": []
+        }
+      },
+      "expected": false,
+      "rationale": "Negated empty conjunction is false."
+    },
+    {
+      "id": "not_empty_any",
+      "facts": {},
+      "condition": {
+        "not": {
+          "any": []
+        }
+      },
+      "expected": true,
+      "rationale": "Negated empty disjunction is true."
+    }
+  ],
+  "counts": {
+    "operators": 10,
+    "leaf_vectors": 66,
+    "condition_vectors": 8
+  }
+}

@@ -1,0 +1,2 @@
+{"passed": 7, "deliveries": 7, "failed": 0, "max_elapsed_ms": 28.674, "p50_elapsed_ms": 5.679, "note": "Latency covers this fixture, not the full required burst/concurrent-session workload.", "report": "/home/naiminator/Codebase/Night_Watch_Compound_D/night-watch/evidence/night0-local-real-gemini-warm.json"}
+Explanation meaning requires human review; this is not a hidden-test or uptime guarantee.

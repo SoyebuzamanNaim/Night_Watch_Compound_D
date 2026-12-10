@@ -1,0 +1,35 @@
+test_array_order_matters (test_replay_tool.ComparatorTests.test_array_order_matters) ... ok
+test_bool_cannot_replace_integer (test_replay_tool.ComparatorTests.test_bool_cannot_replace_integer) ... ok
+test_empty_explanation_fails (test_replay_tool.ComparatorTests.test_empty_explanation_fails) ... ok
+test_error_response_exact_code (test_replay_tool.ComparatorTests.test_error_response_exact_code) ... ok
+test_event_fact_echo_fails (test_replay_tool.ComparatorTests.test_event_fact_echo_fails) ... ok
+test_explanation_words_need_not_equal_reference (test_replay_tool.ComparatorTests.test_explanation_words_need_not_equal_reference) ... ok
+test_json_key_order_does_not_matter (test_replay_tool.ComparatorTests.test_json_key_order_does_not_matter) ... ok
+test_large_integer_and_bool_strictness (test_replay_tool.ComparatorTests.test_large_integer_and_bool_strictness) ... ok
+test_missing_required_field_fails (test_replay_tool.ComparatorTests.test_missing_required_field_fails) ... ok
+test_nonjson_numeric_constants_rejected (test_replay_tool.ComparatorTests.test_nonjson_numeric_constants_rejected) ... ok
+test_nonmoney_numeric_balance_fails (test_replay_tool.ComparatorTests.test_nonmoney_numeric_balance_fails) ... ok
+test_nonobject_and_nonjson_fail (test_replay_tool.ComparatorTests.test_nonobject_and_nonjson_fail) ... ok
+test_optional_nonmoney_forms (test_replay_tool.ComparatorTests.test_optional_nonmoney_forms) ... ok
+test_original_response_passes (test_replay_tool.ComparatorTests.test_original_response_passes) ... ok
+test_type_mismatch_in_fact_fails (test_replay_tool.ComparatorTests.test_type_mismatch_in_fact_fails) ... ok
+test_unknown_extra_fact_and_top_level_field_are_ignored (test_replay_tool.ComparatorTests.test_unknown_extra_fact_and_top_level_field_are_ignored) ... ok
+test_unused_known_fact_fails (test_replay_tool.ComparatorTests.test_unused_known_fact_fails) ... ok
+test_wrong_core_fields_are_detected (test_replay_tool.ComparatorTests.test_wrong_core_fields_are_detected) ... ok
+test_wrong_fact_and_missing_fact_fail (test_replay_tool.ComparatorTests.test_wrong_fact_and_missing_fact_fail) ... ok
+test_wrong_status_and_timeout_fail (test_replay_tool.ComparatorTests.test_wrong_status_and_timeout_fail) ... ok
+test_http_409_and_422_bodies_are_preserved (test_replay_tool.ErrorAndDeadlineTransportTests.test_http_409_and_422_bodies_are_preserved) ... ok
+test_late_health_does_not_pass (test_replay_tool.ErrorAndDeadlineTransportTests.test_late_health_does_not_pass) ... ok
+test_slow_drip_respects_total_deadline (test_replay_tool.ErrorAndDeadlineTransportTests.test_slow_drip_respects_total_deadline) ... ok
+test_real_http_dispatches_4_without_waiting_before_3 (test_replay_tool.HttpTransportTests.test_real_http_dispatches_4_without_waiting_before_3) ... ok
+test_actual_wave_order (test_replay_tool.ScheduleTests.test_actual_wave_order) ... ok
+test_bad_wave_order_rejected (test_replay_tool.ScheduleTests.test_bad_wave_order_rejected) ... ok
+test_caller_fixture_not_mutated (test_replay_tool.ScheduleTests.test_caller_fixture_not_mutated) ... ok
+test_invalid_timing_parameters_rejected (test_replay_tool.ScheduleTests.test_invalid_timing_parameters_rejected) ... ok
+test_unknown_wave_rejected (test_replay_tool.ScheduleTests.test_unknown_wave_rejected) ... ok
+test_url_credentials_rejected (test_replay_tool.ScheduleTests.test_url_credentials_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.330s
+
+OK

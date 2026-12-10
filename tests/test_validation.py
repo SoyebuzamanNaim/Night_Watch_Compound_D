@@ -1,4 +1,5 @@
 from copy import deepcopy
+
 import pytest
 
 from app.db import canonical
@@ -106,3 +107,19 @@ def test_payload_identity_is_strict():
     assert canonical({'x': None}) != canonical({})
     assert canonical({'a': [1, 2]}) != canonical({'a': [2, 1]})
     assert canonical({'a': 1, 'b': 2}) == canonical({'b': 2, 'a': 1})
+
+
+@pytest.mark.parametrize('kind', [k for k in SHAPES if k not in {'TRANSFER', 'MFS_CASHOUT'}])
+def test_memo_extra_is_ignored_on_unlisted_event_types(kind):
+    e = event(kind, seq=1 if kind == 'SESSION_START' else 2, memo={'ignored': True})
+    assert validate_event(e)['memo'] == {'ignored': True}
+    assert 'memo' not in business_event(e)
+
+
+def test_wire_integer_beyond_python_default_digit_limit_is_exact():
+    import json
+    amount = 10**5000 + 1
+    e = event(amount=amount)
+    parsed = parse_json(json.dumps(e))
+    assert validate_event(parsed)['amount'] == amount
+    assert canonical({'amount': amount}).endswith('1}')

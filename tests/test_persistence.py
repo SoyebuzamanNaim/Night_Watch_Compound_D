@@ -1,6 +1,8 @@
-from datetime import datetime, timedelta, timezone
 import uuid
+from datetime import datetime, timedelta, timezone
+
 import pytest
+
 from app.models import APIError, Transition
 from tests.builders import event
 
@@ -54,3 +56,13 @@ async def test_validation_cannot_write_or_consume_slot(repo):
     assert await repo.load_session(sid) is None
     valid = validate_event(event(sid=sid))
     assert valid['seq'] == 2
+
+
+async def test_postgres_json_integer_beyond_default_python_digit_limit(repo):
+    sid = 'huge-' + uuid.uuid4().hex
+    e = event('SESSION_START', seq=1, sid=sid)
+    await repo.accept(e, datetime.now(timezone.utc) + timedelta(seconds=7))
+    huge = 10**5000 + 1
+    await repo.commit(e, Transition(state(huge), 200, {'balance_after': huge}), 1)
+    assert (await repo.load_session(sid))['accounts']['A']['balance'] == huge
+    assert (await repo.get_event(sid, 1))['body']['balance_after'] == huge

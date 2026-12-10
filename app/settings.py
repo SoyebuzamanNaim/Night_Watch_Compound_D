@@ -1,5 +1,5 @@
-from dataclasses import dataclass, field
 import os
+from dataclasses import dataclass, field
 
 
 def _positive(name: str, default: int) -> int:
@@ -24,7 +24,9 @@ class Settings:
     db_pool_min_size: int = field(default_factory=lambda: _positive('DB_POOL_MIN_SIZE', 1))
     db_pool_max_size: int = field(default_factory=lambda: _positive('DB_POOL_MAX_SIZE', 5))
 
-    def validate(self):
+    def validate(self, require_providers=False):
+        if require_providers and (not self.gemini_api_key or not self.groq_api_key):
+            raise ValueError('Production service requires both GEMINI_API_KEY and GROQ_API_KEY')
         if not self.database_url:
             raise ValueError('DATABASE_URL must be configured securely')
         if os.environ.get('ENABLE_REDIS', 'false').lower() != 'false':

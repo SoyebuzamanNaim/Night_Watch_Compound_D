@@ -1,0 +1,12 @@
+{
+  "stage": "supabase-session-pooler-connection",
+  "started": "2026-12-10T13:34:00.235351+00:00",
+  "tls": "verify-full system CA",
+  "connection_mode": "user-supplied Session pooler port5432",
+  "region": "ap-southeast-1",
+  "environment": "Supabase",
+  "status": "FAIL",
+  "error_class": "SSLCertVerificationError",
+  "safe_reason": "Certificate validation failed; project CA required",
+  "finished": "2026-12-10T13:34:00.586187+00:00"
+}

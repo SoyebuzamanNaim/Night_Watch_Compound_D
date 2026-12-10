@@ -1,8 +1,8 @@
 """Strict wire validation; no side effects and no coercion."""
-from copy import deepcopy
-from datetime import date, datetime
 import json
 import re
+from copy import deepcopy
+from datetime import date, datetime
 
 from app.models import APIError
 
@@ -93,7 +93,7 @@ def validate_event(raw):
             invalid()
     if kind in MONEY and raw['amount'] <= 0:
         invalid()
-    if 'memo' in raw and raw['memo'] is not None and type(raw['memo']) is not str:
+    if kind in {'TRANSFER', 'MFS_CASHOUT'} and 'memo' in raw and raw['memo'] is not None and type(raw['memo']) is not str:
         invalid()
     if kind == 'TRANSFER':
         if raw['rail'] not in {'NPSB', 'BEFTN', 'RTGS', 'INTERNAL'}:
